@@ -1,6 +1,169 @@
-<?xml version='1.0' encoding='utf-8'?>
-<CheatTable CheatEngineTableVersion="42">
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="52">
   <CheatEntries>
+    <CheatEntry>
+      <ID>8000</ID>
+      <Description>"Vida + Devil Trigger infinitos (Y)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if infTudo then infTudo.destroy() end
+infTudo = createTimer(getMainForm())
+infTudo.Interval = 50
+infTudo.OnTimer = function()
+  local base = readPointer("EEMem")
+  if not base or base == 0 then return end
+  writeSmallInteger(base + 0x3EEC66, 1000)
+  writeSmallInteger(base + 0x3EEF68, 360)
+  writeSmallInteger(base + 0x3EEF6C, 1200)
+end
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if infTudo then infTudo.destroy(); infTudo = nil end
+{$asm}
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>89</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>8001</ID>
+      <Description>"Vida infinita (U)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if infVida then infVida.destroy() end
+infVida = createTimer(getMainForm())
+infVida.Interval = 50
+infVida.OnTimer = function()
+  local base = readPointer("EEMem")
+  if not base or base == 0 then return end
+  writeSmallInteger(base + 0x3EEC66, 1000)
+end
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if infVida then infVida.destroy(); infVida = nil end
+{$asm}
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>85</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>8002</ID>
+      <Description>"Devil Trigger infinito (I)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if infDT then infDT.destroy() end
+infDT = createTimer(getMainForm())
+infDT.Interval = 50
+infDT.OnTimer = function()
+  local base = readPointer("EEMem")
+  if not base or base == 0 then return end
+  writeSmallInteger(base + 0x3EEF68, 360)
+  writeSmallInteger(base + 0x3EEF6C, 1200)
+end
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if infDT then infDT.destroy(); infDT = nil end
+{$asm}
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>73</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>7100</ID>
+      <Description>"Identificador de inventario (abre uma janela)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if invForm then invForm.destroy(); invForm = nil end
+local INI, TAM = 0x62BE00, 0xE00   -- regiao em volta dos enderecos de itens e armas
+local foto
+
+local function ler()
+  local b = readPointer("EEMem")
+  if not b or b == 0 then error("EEMem nao encontrado. O jogo esta rodando?") end
+  return readBytes(b + INI, TAM, true)
+end
+
+local form = createForm(false)
+invForm = form
+form.Caption = "Identificador de inventario"
+form.Width, form.Height = 340, 130
+local function botao(texto, top, acao)
+  local c = createButton(form)
+  c.Caption = texto
+  c.Left, c.Top, c.Width, c.Height = 10, top, 320, 40
+  c.OnClick = acao
+end
+
+botao("1. Foto ANTES de pegar o item", 15, function() foto = ler() end)
+
+botao("2. Peguei: mostrar o que mudou", 70, function()
+  if not foto then showMessage("Tire a foto antes.") return end
+  local agora, mud = ler(), {}
+  for i = 1, TAM do
+    if agora[i] ~= foto[i] then mud[#mud+1] = i end
+  end
+  if #mud == 0 then showMessage("Nada mudou nesta regiao.") return end
+  if #mud &gt; 60 then showMessage(#mud .. " mudancas. Fotografe mais perto do item.") return end
+  local nome = inputQuery("Item", "Nome do que voce pegou:", "")
+  if not nome then return end
+  local al = getAddressList()
+  for _, i in ipairs(mud) do
+    local off = INI + i - 1
+    local r = al.createMemoryRecord()
+    r.Description = string.format("%s? 0x%X (%d -&gt; %d)", nome, off, foto[i], agora[i])
+    r.Address = "EEMem"
+    r.OffsetCount = 1
+    r.Offset[0] = off
+    r.Type = vtByte
+  end
+end)
+form.show()
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if invForm then invForm.destroy(); invForm = nil end
+{$asm}
+</AssemblerScript>
+    </CheatEntry>
     <CheatEntry>
       <ID>6000</ID>
       <Description>"Camera livre (Numpad . liga e desliga)"</Description>
@@ -344,7 +507,7 @@ end
     </CheatEntry>
     <CheatEntry>
       <ID>7</ID>
-      <Description>"DT #1"</Description>
+      <Description>"DT #1 - Devil Trigger, primeiro valor (P = 360 | fixo com I)"</Description>
       <ShowAsSigned>0</ShowAsSigned>
       <VariableType>2 Bytes</VariableType>
       <Address>EEMem</Address>
@@ -364,7 +527,7 @@ end
       <CheatEntries>
         <CheatEntry>
           <ID>6</ID>
-          <Description>"DT #2"</Description>
+          <Description>"DT #2 - Devil Trigger, segundo valor (P = 1200 | fixo com I)"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>2 Bytes</VariableType>
           <Address>EEMem</Address>
@@ -578,6 +741,115 @@ end
         </CheatEntry>
       </CheatEntries>
     </CheatEntry>
+    <CheatEntry>
+      <ID>7000</ID>
+      <Description>"Inventario - slots (salve antes de editar)"</Description>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>7001</ID>
+          <Description>"Arma de fogo slot 1 (hipotese)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C784</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7010</ID>
+          <Description>"Item slot 1 (da tabela antiga)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C793</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7011</ID>
+          <Description>"Item slot 2 (hipotese)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C794</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7012</ID>
+          <Description>"Item slot 3 (hipotese)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C795</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7013</ID>
+          <Description>"Item slot 4 (hipotese)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C796</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7014</ID>
+          <Description>"Item slot 5 (hipotese)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C797</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7015</ID>
+          <Description>"Item slot 6 (hipotese)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C798</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7016</ID>
+          <Description>"Item slot 7 (hipotese)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C799</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7017</ID>
+          <Description>"Item slot 8 (hipotese)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C79A</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>7101</ID>
+      <Description>"Sombra Dante"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>28507ADDBE7</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>7102</ID>
+      <Description>"sombra dante 2"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>28507ADDBEB</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>7103</ID>
+      <Description>"sombra dante"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>28507ADDBE3</Address>
+    </CheatEntry>
   </CheatEntries>
-  <UserdefinedSymbols />
+  <UserdefinedSymbols/>
 </CheatTable>
