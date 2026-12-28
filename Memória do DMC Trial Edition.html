@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Memória do DMC Trial Edition — SLPM-65023</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#e8e6e1; --bg2:#dedbd4; --surface:#f4f2ec; --surface2:#ece9e0;
+    --ink:#211a1c; --ink2:#574d4f; --line:#c9c2b8;
+    --red:#a30d24; --red-ink:#8c0a1f; --gold:#8a6d1d; --ok:#1e6b3a; --warn:#8a5a00;
+    --code-bg:#241d20; --code-ink:#f0e6d8; --code-dim:#b8a89a;
+    --chip:#e2ddd2;
+    --shadow:0 1px 2px rgba(30,20,20,.08),0 8px 24px rgba(30,20,20,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d0a0e; --bg2:#120e14; --surface:#171219; --surface2:#1e1722;
+      --ink:#ece3d6; --ink2:#b3a696; --line:#342a38;
+      --red:#e0342f; --red-ink:#ff6b5e; --gold:#c9a227; --ok:#5fc98a; --warn:#e0aa4e;
+      --code-bg:#0a070b; --code-ink:#f0e6d8; --code-dim:#9a8a7c;
+      --chip:#241b2a;
+      --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 28px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px; line-height:1.62;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+  a{color:var(--red-ink);text-underline-offset:2px}
+  a:hover{text-decoration-thickness:2px}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+  code{background:var(--chip);border:1px solid var(--line);border-radius:5px;padding:.05em .38em;white-space:nowrap}
+  h1,h2,h3{font-family:"Cinzel",Georgia,serif;line-height:1.18;margin:0}
+  button{font:inherit;cursor:pointer;min-height:40px}
+  :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    margin:0 -20px;padding:52px 20px 40px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 420px at 85% -10%, rgba(163,13,36,.28), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    border-bottom:1px solid var(--line);
+  }
+  .hero .serial{
+    display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;
+    font-family:"JetBrains Mono",monospace;font-size:.82rem;letter-spacing:.04em;color:var(--ink2);
+  }
+  .hero .serial b{color:var(--red-ink);border:1px solid var(--red);border-radius:999px;padding:3px 12px;font-weight:700}
+  .hero h1{font-size:clamp(2rem,6.2vw,3.4rem);font-weight:900;letter-spacing:.01em;max-width:16ch}
+  .hero h1 .thin{display:block;font-weight:500;font-size:.52em;letter-spacing:.14em;color:var(--ink2);margin-top:10px;text-transform:uppercase}
+  .hero p.lede{max-width:68ch;margin:20px 0 0;color:var(--ink2);font-size:1.05rem}
+  .hero p.lede strong{color:var(--ink)}
+  .verdict{
+    margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);padding:20px 22px;
+  }
+  .verdict h2{font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red-ink);margin-bottom:12px}
+  .verdict ol{margin:0;padding-left:1.35em;display:grid;gap:8px}
+  .verdict li::marker{color:var(--red);font-weight:700}
+  .verdict .caveat{margin:14px 0 0;color:var(--ink2);font-size:.93rem}
+
+  /* ---------- nav ---------- */
+  nav.toc{
+    position:sticky;top:0;z-index:20;margin:0 -20px;padding:10px 20px;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  nav.toc a{
+    text-decoration:none;color:var(--ink);background:var(--chip);border:1px solid var(--line);
+    border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:600;min-height:38px;
+    display:inline-flex;align-items:center;
+  }
+  nav.toc a:hover{border-color:var(--red);color:var(--red-ink)}
+
+  section{padding-top:52px}
+  section > h2{font-size:clamp(1.45rem,3.6vw,2rem);font-weight:700}
+  section > h2 .no{color:var(--red);font-size:.62em;vertical-align:.35em;margin-right:.5em;letter-spacing:.1em}
+  section > .sub{color:var(--ink2);max-width:72ch;margin:10px 0 0}
+  h3{font-size:1.12rem;font-weight:700;margin:30px 0 10px}
+  p{margin:12px 0}
+  ul.tight{margin:10px 0;padding-left:1.3em;display:grid;gap:6px}
+  .small{font-size:.92rem;color:var(--ink2)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+  .card h3{margin:0;font-size:1.05rem}
+  .card p{margin:0;font-size:.96rem}
+  .tag{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--ink2);align-self:flex-start}
+  .tag.red{color:var(--red-ink);border-color:var(--red)}
+  .tag.gold{color:var(--gold);border-color:var(--gold)}
+  .card .meta{font-size:.88rem;color:var(--ink2);display:grid;gap:3px}
+  .card .go{margin-top:auto;padding-top:6px}
+  .card .go a{font-weight:700}
+
+  .callout{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0;background:var(--surface2)}
+  .callout.warn{border-color:var(--warn)}
+  .callout h3{margin-top:0}
+  .callout p:last-child{margin-bottom:0}
+
+  /* ---------- tables ---------- */
+  .tbl{width:100%;border-collapse:collapse;margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .tbl th,.tbl td{text-align:left;padding:12px 14px;vertical-align:top;border-top:1px solid var(--line);font-size:.95rem}
+  .tbl thead th{border-top:none;background:var(--surface2);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+  .tbl td.addr{font-family:"JetBrains Mono",monospace;font-weight:700;white-space:nowrap}
+  .tbl tr td:first-child{border-left:3px solid transparent}
+  @media (max-width:680px){
+    .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+    .tbl thead{display:none}
+    .tbl tr{border-top:1px solid var(--line);padding:8px 0}
+    .tbl tr:first-child{border-top:none}
+    .tbl td{border-top:none;padding:5px 14px}
+    .tbl td::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin-bottom:1px}
+    .tbl td.addr{white-space:normal;word-break:break-all}
+  }
+
+  .copy{
+    background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:8px;
+    padding:6px 12px;font-size:.82rem;font-weight:600;min-height:38px;margin-left:8px;vertical-align:middle;
+  }
+  .copy:hover{border-color:var(--red);color:var(--red-ink)}
+  .copy.done{border-color:var(--ok);color:var(--ok)}
+
+  /* ---------- memory map ---------- */
+  .memmap{margin:24px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .memmap h3{margin:0 0 4px}
+  .bar{position:relative;height:34px;border-radius:8px;margin:26px 4px 8px;
+    background:linear-gradient(90deg,var(--surface2),var(--chip));border:1px solid var(--line)}
+  .bar .tick{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:2px;background:var(--red);transform:translateX(-50%)}
+  .bar .tick.gold{background:var(--gold)}
+  .bar .tick span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--ink2);white-space:nowrap}
+  .bar-ends{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--ink2);margin:0 4px}
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 20px;margin-top:14px;font-size:.9rem}
+  .legend .dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--red);margin-right:8px}
+  .legend .dot.gold{background:var(--gold)}
+
+  /* ---------- code blocks ---------- */
+  .codeblock{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;margin:14px 0;overflow-x:auto}
+  .codeblock pre{margin:0;font-family:"JetBrains Mono",monospace;font-size:.88rem;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+  .codeblock .cm{color:var(--code-dim)}
+  .codeblock .hl{color:#ff8a7a;font-weight:700}
+
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:14px 0;box-shadow:var(--shadow)}
+  details summary{cursor:pointer;padding:16px 20px;font-weight:700;min-height:48px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  details summary .tag{margin-left:auto}
+  details .body{padding:0 20px 18px}
+  details .body > :first-child{margin-top:0}
+  details .body code{white-space:normal;overflow-wrap:anywhere}
+
+  /* ---------- converter ---------- */
+  .conv{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);margin:22px 0}
+  .conv h3{margin-top:0}
+  .conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+  .field{display:grid;gap:6px}
+  .field label{font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+  .field input,.field select{
+    font-family:"JetBrains Mono",monospace;font-size:1rem;color:var(--ink);
+    background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%;
+  }
+  .conv-out{display:grid;gap:10px;margin-top:6px}
+  .outrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .outrow .k{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);min-width:150px}
+  .outrow .v{font-family:"JetBrains Mono",monospace;font-weight:700;word-break:break-all}
+  .outrow .copy{margin-left:auto}
+  .conv .err{color:var(--red-ink);font-weight:600;min-height:1.4em;margin:4px 0 0}
+
+  .filterrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 4px}
+  .filterrow input{
+    font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:10px 18px;min-height:44px;flex:1 1 260px;max-width:460px;
+  }
+  .srclist{list-style:none;margin:14px 0;padding:0;display:grid;gap:0}
+  .srclist li{padding:12px 4px;border-top:1px solid var(--line);display:grid;gap:2px}
+  .srclist li:first-child{border-top:none}
+  .srclist .what{font-weight:600}
+  .srclist a{font-family:"JetBrains Mono",monospace;font-size:.82rem;word-break:break-all}
+  .hidden{display:none !important}
+
+  .timeline{display:grid;gap:0;margin:20px 0}
+  .timeline .ev{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+  .timeline .ev:first-child{border-top:none}
+  .timeline .when{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--red-ink);font-weight:700;padding-top:2px}
+  .timeline .what p{margin:4px 0 0;color:var(--ink2);font-size:.95rem}
+  @media (max-width:560px){ .timeline .ev{grid-template-columns:1fr;gap:2px} }
+
+  footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;color:var(--ink2);font-size:.92rem}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--code-bg);color:var(--code-ink);
+    border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:.9rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="serial"><b>SLPM-65023</b><span>Trial Edition japonesa · março/2001 · sem “Ver.2”</span></div>
+    <h1>Memória do Devil May Cry Trial Edition
+      <span class="thin">Tudo que envolve manipular a memória dessa build</span>
+    </h1>
+    <p class="lede">Pesquisa densa em inglês, português e japonês (28/12/2026) atrás de tabelas Cheat Engine, ArtMoney, <code>.pnach</code>, códigos GameShark/Action Replay/CodeBreaker, scripts Lua, endereços EE, room IDs e de quem fuçou nessa demo no PCSX2. <strong>O nome exato <code>DMC_Trial_Edition.ct</code> não aparece indexado em nenhum lugar</strong> — e, fora o que está abaixo, nenhum outro arquivo de memória dessa build foi encontrado publicamente.</p>
+
+    <div class="verdict">
+      <h2>O veredito, em cinco linhas</h2>
+      <ol>
+        <li><strong>Duas tabelas Cheat Engine</strong> arquivadas pela comunidade Cuhrayzee (.arc) — uma rotulada PCSX2 1.7 (ZIP de 972 B), outra “DMC1 Trial Cheat Table” (7Z de 1,13 KB). Autor, data e conteúdo não são listados na página, que está marcada “Work In Progress”.</li>
+        <li><strong>Uma tabela ArtMoney de 2012</strong> (ArtMoney Team, PCSX2 1.0) com só dois valores: Red Orbs e HP.</li>
+        <li><strong>Um script Lua de patches gráficos</strong> no PSX-Place, feito para o emulador de PS2 dentro do PS4 — não é PCSX2 nem Cheat Engine, mas os endereços são EE.</li>
+        <li><strong>Vídeos de exploração por memória</strong>, sobretudo do canal A High Ordinator (salas forçadas, inimigos forçados, modelos de arma, Shadow jogável), sem método, tabela ou endereços nas descrições.</li>
+        <li>Relatos secundários (TV Tropes) de “hacking” para equipar a Terra e ver salas não usadas — sem endereços.</li>
+      </ol>
+      <p class="caveat">Confiança alta para o que está indexado publicamente. Isso <em>não</em> prova inexistência em Discord fechado, Twitter/X ou arquivos privados — ausência aqui significa “não encontrado publicamente”, não “não existe”.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Seções">
+    <a href="#existe">O que existe</a>
+    <a href="#enderecos">Endereços confirmados</a>
+    <a href="#nao-encontrado">O que não foi achado</a>
+    <a href="#quem">Quem fuçou</a>
+    <a href="#tecnica">Técnica PCSX2 + CE</a>
+    <a href="#conversor">Conversor</a>
+    <a href="#outras">Outras versões</a>
+    <a href="#versoes">Qual build é qual</a>
+    <a href="#abertas">Perguntas abertas</a>
+    <a href="#fontes">Fontes</a>
+  </nav>
+
+  <!-- ============ 1. O QUE EXISTE ============ -->
+  <section id="existe">
+    <h2><span class="no">I</span>O que existe para a SLPM-65023</h2>
+    <p class="sub">Só três artefatos públicos de memória são específicos desta build. Todo o resto que circula com o nome “Devil May Cry demo” é de outra versão — ver a seção VII antes de aplicar qualquer código.</p>
+
+    <div class="cards">
+      <article class="card">
+        <span class="tag red">Cheat Engine · Cuhrayzee (.arc)</span>
+        <h3>Duas tabelas da build trial</h3>
+        <p>“Two Cheat Engine tables for the DMC trial build”: <strong>DMC Trial Edition CE Table PCSX2 1.7</strong> (ZIP, 972 B) e <strong>DMC1 Trial Cheat Table</strong> (7Z, 1,13 KB). A instrução da página é genérica: usar com um emulador de PS2 suportado e a imagem trial correspondente.</p>
+        <div class="meta">
+          <span>Autor: não listado · Data: não listada</span>
+          <span>Conteúdo/endereços: <strong>não descritos na página e não verificados</strong></span>
+          <span>Build: “DMC trial build” (presumivelmente a SLPM-65023)</span>
+        </div>
+        <p class="go"><a href="https://arc.cuhrayzee.games/entries/mods/devil-may-cry-trial-edition-cheat-engine/" target="_blank" rel="noopener">Página das tabelas na .arc →</a></p>
+      </article>
+
+      <article class="card">
+        <span class="tag red">ArtMoney · 11/09/2012</span>
+        <h3>Tabela mínima: orbs e HP</h3>
+        <p>Índice nº 117 do ArtMoney Team para “Devil May Cry - Demo (NTSC-J) (SLPM-65023)”, feita no PCSX2 1.0 (o arquivo aponta para o processo <code>pcsx2-r5350.exe</code>, “RAM 32MB”, base <code>0x20000000</code>). Só duas entradas — é tabela de valores, não de salas nem de inventário.</p>
+        <div class="meta">
+          <span>Red Orbs <code>0x0085AF60</code> (4 bytes)</span>
+          <span>HP <code>0x003EEC66</code> (2 bytes)</span>
+        </div>
+        <p class="go"><a href="https://www.artmoney.ru/download.php?fol=SonyPS2&amp;name=Devil%20May%20Cry%20-%20Demo%20(NTSC-J)%20(SLPM-65023).amt" target="_blank" rel="noopener">Baixar o .amt →</a> · <a href="https://www.artmoney.ru/et_sony2_5.htm" target="_blank" rel="noopener">Índice</a></p>
+      </article>
+
+      <article class="card">
+        <span class="tag gold">Lua · PSX-Place · PS2-no-PS4</span>
+        <h3>Patches gráficos com endereços EE</h3>
+        <p>Configuração para a SLPM-65023 no emulador de PS2 do PS4 (<code>--emu kof98</code>, <code>--force-frame-blend=1</code>, <code>--gs-ignore-rect-correction=1</code>), com <code>WriteMem32</code> a cada vsync: bordas pretas, renderer do mundo, blur e luz da catedral. Post editado em 2026-09-08; nome do autor não capturado no índice.</p>
+        <div class="meta">
+          <span>Não é Cheat Engine nem PCSX2</span>
+          <span>Endereços EE — em princípio portáveis para <code>.pnach</code>/CE (inferência técnica)</span>
+        </div>
+        <p class="go"><a href="https://www.psx-place.com/threads/research-ps2-emulator-configuration-on-ps4.16131/page-263" target="_blank" rel="noopener">Tópico no PSX-Place →</a></p>
+      </article>
+    </div>
+
+    <div class="callout warn">
+      <h3>Prova de que endereço é específico da build</h3>
+      <p>Outro post no mesmo tópico do PSX-Place relata que aplicar esse código Lua ao jogo final japonês <strong>SLPM-65038</strong> remove as legendas e a modelagem dos personagens. Ou seja: nem o final japonês, que é o parente mais próximo, aceita os endereços da trial — e o caminho inverso também não funciona.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. ENDEREÇOS ============ -->
+  <section id="enderecos">
+    <h2><span class="no">II</span>Endereços confirmados em fonte</h2>
+    <p class="sub">Estes são <strong>todos</strong> os endereços EE publicamente documentados para a SLPM-65023. Os dois primeiros são variáveis de gameplay (ArtMoney); os demais são patches de <em>instrução</em> (código), não variáveis — e “Disable World Renderer” é destrutivo por design naquele contexto de emulador de PS4.</p>
+
+    <table class="tbl">
+      <thead><tr><th>Endereço EE</th><th>Tipo</th><th>Significado / valor</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="addr" data-l="Endereço EE">0x0085AF60<button class="copy" data-copy="0x0085AF60">copiar</button></td>
+          <td data-l="Tipo">4 bytes (<code>ni4</code>)</td>
+          <td data-l="Significado"><strong>Red Orbs</strong></td>
+          <td data-l="Fonte">ArtMoney <code>.amt</code> (base antiga <code>0x20000000</code>, faixa <code>0x02000000</code>)</td>
+        </tr>
+        <tr>
+          <td class="addr" data-l="Endereço EE">0x003EEC66<button class="copy" data-copy="0x003EEC66">copiar</button></td>
+          <td data-l="Tipo">2 bytes (<code>ni2</code>)</td>
+          <td data-l="Significado"><strong>HP</strong>, rotulado “HP (1000)” no arquivo — o máximo de 1000 vem do contexto/missão; o arquivo só rotula assim</td>
+          <td data-l="Fonte">ArtMoney <code>.amt</code></td>
+        </tr>
+        <tr>
+          <td class="addr" data-l="Endereço EE">0x001655C8 ← 0x64030000<button class="copy" data-copy="0x001655C8">copiar</button></td>
+          <td data-l="Tipo">WriteMem32</td>
+          <td data-l="Significado">“No black Borders” — sem bordas pretas</td>
+          <td data-l="Fonte">PSX-Place Lua</td>
+        </tr>
+        <tr>
+          <td class="addr" data-l="Endereço EE">0x001752FC ← 0x3C02437F<br/>0x00175308 ← 0x00000000<br/>0x0017535C ← 0xAC20BD4C</td>
+          <td data-l="Tipo">WriteMem32 ×3</td>
+          <td data-l="Significado">“Disable World Renderer” — desliga o renderer do mundo</td>
+          <td data-l="Fonte">PSX-Place Lua</td>
+        </tr>
+        <tr>
+          <td class="addr" data-l="Endereço EE">0x001E4CFC ← 0x64030000</td>
+          <td data-l="Tipo">WriteMem32 <strong>comentado/desativado</strong></td>
+          <td data-l="Significado">“No Body Shadow of the Character on the Ground” — sem sombra do corpo no chão</td>
+          <td data-l="Fonte">PSX-Place Lua</td>
+        </tr>
+        <tr>
+          <td class="addr" data-l="Endereço EE">0x00165A78 ← 0x0000102D<br/>0x00165A7C ← 0x64020040</td>
+          <td data-l="Tipo">WriteMem32 ×2</td>
+          <td data-l="Significado">“Disable Blur Effect” — desliga o blur</td>
+          <td data-l="Fonte">PSX-Place Lua</td>
+        </tr>
+        <tr>
+          <td class="addr" data-l="Endereço EE">0x002528A4 ← 0x46000830<br/>0x002528AC ← 0x4500000A</td>
+          <td data-l="Tipo">WriteMem32 ×2</td>
+          <td data-l="Significado">“Disable Light Enhancement through the Cathedral Windows” — luz das janelas da catedral</td>
+          <td data-l="Fonte">PSX-Place Lua</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="memmap" aria-label="Mapa dos endereços conhecidos na EE RAM de 32 MB">
+      <h3>Onde eles caem na EE RAM (32 MB)</h3>
+      <p class="small" style="margin:0">A EE RAM do PS2 vai de <code>0x00000000</code> a <code>0x01FFFFFF</code>. Os patches de instrução se concentram no começo; HP e Red Orbs ficam bem mais adiante — e é só isso que se conhece do mapa.</p>
+      <div class="bar" aria-hidden="true">
+        <div class="tick gold" style="left:4.4%"><span>0x1655C8</span></div>
+        <div class="tick gold" style="left:5.9%"><span>0x1E4CFC</span></div>
+        <div class="tick gold" style="left:7.3%"><span>0x2528A4</span></div>
+        <div class="tick" style="left:12.3%"><span>HP</span></div>
+        <div class="tick" style="left:26.1%"><span>Red Orbs</span></div>
+      </div>
+      <div class="bar-ends"><span>0x00000000</span><span>0x01FFFFFF</span></div>
+      <div class="legend">
+        <span><span class="dot"></span>Variáveis de gameplay (ArtMoney, 2012)</span>
+        <span><span class="dot gold"></span>Patches de instrução (PSX-Place Lua)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. NÃO ENCONTRADO ============ -->
+  <section id="nao-encontrado">
+    <h2><span class="no">III</span>O que não foi encontrado</h2>
+    <p class="sub">A parte negativa da pesquisa importa tanto quanto a positiva: ela delimita o que você teria de descobrir por conta própria no Cheat Engine, porque ninguém publicou.</p>
+
+    <div class="callout">
+      <h3>Não documentado publicamente para a SLPM-65023</h3>
+      <ul class="tight">
+        <li><strong>Room IDs e mission IDs</strong> numéricos, e a flag de transição de sala que os vídeos mostram não resetando.</li>
+        <li><strong>Equip index / inventário</strong>: endereço e valores de Terra, Force Edge e Alastor.</li>
+        <li><strong>DT</strong> (Devil Trigger), coordenadas, câmera, menu de debug.</li>
+        <li><strong>IDs de inimigos/bosses</strong> e a estrutura do jogador/inventário.</li>
+        <li>Qualquer outro <code>.ct</code> (incluindo o nome exato <code>DMC_Trial_Edition.ct</code>), <code>.pnach</code> publicado, código GameShark/Action Replay/CodeBreaker/PAR (改造コード), script Lua de gameplay, trainer ou patch de câmera/coordenadas/debug.</li>
+      </ul>
+      <p>Os vídeos provam que alguém manipula essas coisas, mas não publicam os números. As duas tabelas da Cuhrayzee <em>podem</em> contê-los — o conteúdo dos arquivos não está descrito na página e não foi baixado/inspecionado nesta pesquisa, então <strong>o conteúdo das duas tabelas segue não verificado</strong>.</p>
+    </div>
+
+    <h3>Onde se procurou</h3>
+    <p>Buscas por serial, nome de arquivo e termos em inglês, português e japonês. GitHub, FearLess, fóruns do PCSX2, GameHacking, Nexus e TCRF (<code>site:tcrf.net</code> sem resultados) não retornaram material da SLPM-65023. Hidden Palace, AssemblerGames, ObscureGamers e Infernal Works também não — a .arc cita ObscureGamers só para um protótipo da HD Collection e Hidden Palace só para builds de <em>DmC</em>. Em português, só Cuhrayzee e PSX-Place retornaram.</p>
+
+    <details>
+      <summary>Termos japoneses tentados <span class="tag">todos negativos p/ códigos</span></summary>
+      <div class="body">
+        <ul class="tight">
+          <li><code>デビルメイクライ 体験版 SLPM-65023 改造コード チート</code></li>
+          <li><code>デビルメイクライ トライアルエディション メモリ チートエンジン</code></li>
+          <li><code>デビルメイクライ 体験版 テラ 武器 未使用</code></li>
+          <li><code>デビルメイクライ 改造コード 体験版 PAR アクションリプレイ</code></li>
+          <li><code>"SLPM-65023" PCSX2</code></li>
+        </ul>
+        <p>Weblio, Namu, atwiki e note.com confirmam o histórico (três versões de demo; Terra/Air; Ver.2 da TSUTAYA; Ver.3 de vitrine) e o catálogo, mas <strong>nenhum 改造コード/PAR, tabela ou endereço</strong> para a trial. Os códigos japoneses encontrados eram de DMC3 SE e do jogo final. Discord/Twitter fechados, fóruns mortos/não indexados (AssemblerGames antigo) e blogs japoneses não indexados podem guardar material sem aparecer aqui.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ 4. QUEM FUÇOU ============ -->
+  <section id="quem">
+    <h2><span class="no">IV</span>Quem fuçou nessa build</h2>
+    <p class="sub">O principal explorador público é um canal só. Nenhuma descrição indexada ou lida explica ferramenta, endereços ou linka tabela — a inferência de que ele usa Cheat Engine + PCSX2 é plausível pelo contexto, mas <strong>não está confirmada em fonte</strong>. Datas são as relativas exibidas pelo YouTube em 28/12/2026 (≈), não datas exatas; canal com 243 inscritos e 21 vídeos na leitura.</p>
+
+    <h3>A High Ordinator — <a href="https://www.youtube.com/@ahighordinator3961" target="_blank" rel="noopener">youtube.com/@ahighordinator3961</a></h3>
+    <table class="tbl">
+      <thead><tr><th>Vídeo</th><th>Data exibida</th><th>Manipulação mostrada</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="Vídeo"><a href="https://www.youtube.com/watch?v=ZtBa775tdTE" target="_blank" rel="noopener">DMC 1 trial - Loading rooms that normally result in a black screen or blurry visuals</a></td>
+          <td data-l="Data">há ~7 meses</td>
+          <td data-l="Mostra">Carregamento forçado de salas; no contexto da missão, flags de transição que não resetam. A descrição não explica o método.</td>
+        </tr>
+        <tr><td data-l="Vídeo">DMC 1 trial - Force-loading enemies</td><td data-l="Data">há ~7 meses</td><td data-l="Mostra">Forçar o carregamento de inimigos.</td></tr>
+        <tr><td data-l="Vídeo">DMC 1 trial - Unused and trailer animation states</td><td data-l="Data">há ~7 meses</td><td data-l="Mostra">Estados de animação não usados e de trailer.</td></tr>
+        <tr><td data-l="Vídeo">Helmetless Nero Angelo in first encounter cutscene</td><td data-l="Data">há ~7 meses</td><td data-l="Mostra">Modelo/cutscene alterados — a build não é nomeada no título.</td></tr>
+        <tr><td data-l="Vídeo">DMC 1 trial - Plasma with functional AI + Death Scissor/Scythe animations and barrier</td><td data-l="Data">há ~4 meses</td><td data-l="Mostra">Plasma com IA funcional; animações e barreira de Death Scissor/Scythe.</td></tr>
+        <tr><td data-l="Vídeo">A closer look at Trish</td><td data-l="Data">há ~4 meses</td><td data-l="Mostra">Inspeção de modelo.</td></tr>
+        <tr><td data-l="Vídeo">DMC 1 trial - More unused animations</td><td data-l="Data">há ~4 meses</td><td data-l="Mostra">Mais animações não usadas.</td></tr>
+        <tr><td data-l="Vídeo">DMC 1 - enemy on enemy hit behaviour</td><td data-l="Data">há ~4 meses</td><td data-l="Mostra">Comportamento de hit entre inimigos.</td></tr>
+        <tr>
+          <td data-l="Vídeo"><a href="https://www.youtube.com/watch?v=EI3cr674S9Q" target="_blank" rel="noopener">DMC 1 trial - Unused weapon models</a> (36 mil views)</td>
+          <td data-l="Data">há ~3 meses</td>
+          <td data-l="Mostra">Segundo a descrição: normalmente mantém o modelo da Alastor mesmo equipando a Terra ou pondo o equip index do inventário abaixo dela; a função de trocar o modelo da arma não está implementada. Force Edge / Alastor / Terra.</td>
+        </tr>
+        <tr><td data-l="Vídeo">Playable Angelo test</td><td data-l="Data">há ~3 meses</td><td data-l="Mostra">Angelo jogável (troca de personagem/modelo).</td></tr>
+        <tr><td data-l="Vídeo">Wandering Mallet island as a shadow</td><td data-l="Data">há ~3 meses</td><td data-l="Mostra">Jogar como Shadow pela ilha de Mallet.</td></tr>
+        <tr><td data-l="Vídeo">Nero Angelo intro cutscene; Nero Angelo gives a thumbs up and then sinks into the floor</td><td data-l="Data">há ~2 meses</td><td data-l="Mostra">Cutscene/animação.</td></tr>
+        <tr>
+          <td data-l="Vídeo">DMC 1 - Beta Griffon showcase</td>
+          <td data-l="Data">há ~4 anos</td>
+          <td data-l="Mostra"><strong>Atenção:</strong> o título não diz “trial” — pode ser outra build ou o final modificado; não confirmado como SLPM-65023.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small">Vídeos sem link individual: a URL de cada um não foi capturada na leitura — todos estão no canal acima.</p>
+
+    <h3>Outros rastros</h3>
+    <div class="cards">
+      <article class="card">
+        <span class="tag">TV Tropes · relato secundário</span>
+        <h3>Terra equipada à força</h3>
+        <p>A trivia afirma que “hacking into this Trial Edition” e equipar a Terra dá um moveset corpo-a-corpo tipo Ifrit sem manoplas, canalizando fogo nos punhos; e que há salas não usadas — ex.: a versão diurna da sala do trono do Castellan (luta final com Nelo Angelo) — além de portas trancadas removidas no final. Sem autor do hack, método ou endereços: tratar como relato secundário.</p>
+        <p class="go"><a href="https://tvtropes.org/pmwiki/pmwiki.php/Trivia/DevilMayCry1" target="_blank" rel="noopener">Trivia no TV Tropes →</a></p>
+      </article>
+      <article class="card">
+        <span class="tag">Instagram · 2025–2026</span>
+        <h3>DevilNeverCry / L U I G I</h3>
+        <p>Vídeos de divulgação sobre diferenças da trial e a Terra (“POV: You hack into Devil May Cry's PS2 Demo and find Terra”), sem método nem endereços.</p>
+        <p class="go"><a href="https://www.instagram.com/reel/Df3VhNJE7Nv/" target="_blank" rel="noopener">Reel 1 →</a> · <a href="https://www.instagram.com/reel/DGbDZmuIzZi/" target="_blank" rel="noopener">Reel 2 →</a></p>
+      </article>
+      <article class="card">
+        <span class="tag">Contexto, não memória</span>
+        <h3>Kamiya, Unseen64, RetroAchievements</h3>
+        <p>Hideki Kamiya respondeu no Twitter sobre as portas extras (“cut waste”) e a Terra não selecionável (“cuz it was trial version”) — contexto de desenvolvimento. A Unseen64 tem página beta geral sem manipulação de memória. O RetroAchievements lista “Devil May Cry: Trial Edition Demo” (PS2) com 0 conquistas e nenhum endereço.</p>
+        <p class="go"><a href="https://www.neogaf.com/threads/hideki-kamiya-annoyed-on-twitter-tells-fanboy-to-use-his-own-brain.409960/" target="_blank" rel="noopener">NeoGAF →</a> · <a href="https://www.unseen64.net/2008/04/15/devil-may-cry-beta/" target="_blank" rel="noopener">Unseen64 →</a> · <a href="https://retroachievements.org/hub/5901" target="_blank" rel="noopener">RetroAchievements →</a></p>
+      </article>
+      <article class="card">
+        <span class="tag">Comunidades sem material da build</span>
+        <h3>Onde não há nada (publicamente)</h3>
+        <p>FearLess, Nexus, Infernal Works, TCRF, Hidden Palace, AssemblerGames/ObscureGamers, fóruns do PCSX2 e GitHub: nenhum material específico da SLPM-65023. FearLess e Nexus têm material de HD Collection/DMC4/DMC5 — outras versões. A Cuhrayzee arquiva as tabelas e as builds trial/Ver.2; o Discord/Twitter dela é linkado na página, mas o conteúdo não é público/indexado aqui.</p>
+        <p class="go"><a href="https://arc.cuhrayzee.games/entries/beta-trial-versions/devil-may-cry-trial-edition/" target="_blank" rel="noopener">Trial Edition na .arc →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 5. TÉCNICA ============ -->
+  <section id="tecnica">
+    <h2><span class="no">V</span>Técnica: Cheat Engine + PCSX2</h2>
+    <p class="sub">É aqui que a sua tabela quebra ou acerta. Fontes: NightFyre (PCSX2 1.7+), SlyMods (pnach/emurpm), guia do FearLess citado na pesquisa, OmniConvertCS e MemoryIO.Pcsx2.</p>
+
+    <h3>Endereço EE × endereço no processo</h3>
+    <p>O jogo de PS2 enxerga a EE RAM em <code>0x00000000–0x01FFFFFF</code> (32 MB). No PC, essa RAM vive dentro do processo do PCSX2:</p>
+    <div class="codeblock"><pre>endereço no Cheat Engine = <span class="hl">base_EEmem</span> + endereço_EE</pre></div>
+    <p>Tabelas portáveis guardam o offset EE e somam a base em runtime. Tabelas com endereço absoluto de processo só funcionam na versão/configuração em que foram feitas — é exatamente por isso que uma tabela “PCSX2 1.7” e outra genérica/antiga coexistem na Cuhrayzee e <strong>não são intercambiáveis sem ajuste de base</strong>.</p>
+
+    <table class="tbl">
+      <thead><tr><th>PCSX2</th><th>Onde a EE RAM mora</th><th>Como mirar no Cheat Engine</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="PCSX2"><strong>1.0–1.6</strong> (32-bit, wx)</td>
+          <td data-l="Base">Mapeada estaticamente em <code>0x20000000</code> (NightFyre: “in the past… static location 0x20000000”; o ArtMoney confirma base <code>20000000</code>, tamanho <code>2000000</code>)</td>
+          <td data-l="CE">Endereço absoluto: Red Orbs da trial em <code>0x2085AF60</code>, HP em <code>0x203EEC66</code>. Para converter tabela antiga absoluta → EE: <strong>subtrair <code>0x20000000</code></strong>.</td>
+        </tr>
+        <tr>
+          <td data-l="PCSX2"><strong>1.7 / nightly / Qt</strong> (64-bit)</td>
+          <td data-l="Base">Base dinâmica (ASLR/mapa de memória do host); o PCSX2 exporta o símbolo <code>EEmem</code> (<code>pcsx2-qt.EEmem</code> / <code>[EEmem]</code> no CE)</td>
+          <td data-l="CE">Digitar <code>PCSX2x64.EEmem</code> no CE obtém a base em qualquer build 1.7 (NightFyre). Alternativa (SlyMods/FearLess): plugin <strong>emurpm</strong>, “Set Base Address” = <code>[eemem]</code>, tamanho <code>0x02000000</code> — a EE RAM passa a aparecer a partir de <code>0x0</code>; ativar <code>MEM_MAPPED</code> em Scan Settings se necessário; rodar <code>setPointerSize(4)</code> + <code>setAssemblerMode(0)</code> (ponteiros EE são 32-bit dentro de processo 64-bit), repetindo ao reanexar.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>O que muda entre versões e quebra tabelas</h3>
+    <ul class="tight">
+      <li>32 → 64-bit e base estática → dinâmica (1.6 → 1.7).</li>
+      <li>Nome do processo: <code>pcsx2.exe</code> / <code>pcsx2-r5350.exe</code> → <code>pcsx2-qt.exe</code>.</li>
+      <li>O símbolo <code>EEmem</code> exportado.</li>
+      <li>Formato <code>.pnach</code> novo a partir da 1.7.4546 (2023): grupos <code>[Nome]</code>, author/description — mantendo compatibilidade com as linhas antigas.</li>
+      <li>Cheats por jogo nas propriedades, nas versões Qt.</li>
+    </ul>
+
+    <h3>Formato .pnach</h3>
+    <p>Linhas <code>patch=1,EE,&lt;código&gt;,extended,&lt;valor&gt;</code>, onde o nibble alto do código raw é o tipo: <code>0</code> = byte, <code>1</code> = short (2 bytes), <code>2</code> = word (4 bytes), <code>D</code> = condicional/joker, <code>E</code> = condicional múltiplo (SlyMods: byte/short/word/double/extended; o extended interpreta pelo código). O arquivo é nomeado pelo CRC do ELF/jogo — <strong>não confundir</strong> com o CRC-32 do disco no Redump (<code>b7978ce7</code>), que é do dump e não necessariamente o “Game CRC” do PCSX2. <strong>O CRC do PCSX2 para a SLPM-65023 não foi encontrado</strong>: pegue no console/propriedades do PCSX2 ao rodar o jogo.</p>
+    <p>Derivação padrão a partir dos endereços confirmados — <strong>inferência, não publicada nem testada</strong>:</p>
+    <div class="codeblock"><pre><span class="cm">// Red Orbs = 9999 · HP = 1000 · patch de bordas do PSX-Place</span>
+patch=1,EE,<span class="hl">2085AF60</span>,extended,0000270F
+patch=1,EE,<span class="hl">103EEC66</span>,extended,000003E8
+patch=1,EE,<span class="hl">201655C8</span>,extended,64030000</pre></div>
+    <p class="small">Repare: o <strong>primeiro dígito</strong> do código (<code>2</code> = word, <code>1</code> = short) é o <strong>tipo da escrita</strong>, não a base antiga <code>0x20000000</code> somada — os sete dígitos seguintes são o endereço EE puro (<code>085AF60</code>, <code>03EEC66</code>, <code>01655C8</code>). É o mesmo formato dos códigos raw da demo PAL na seção VII.</p>
+    <p><button class="copy" data-copy="patch=1,EE,2085AF60,extended,0000270F&#10;patch=1,EE,103EEC66,extended,000003E8&#10;patch=1,EE,201655C8,extended,64030000" style="margin-left:0">copiar as três linhas</button></p>
+
+    <h3>Conversões</h3>
+    <ul class="tight">
+      <li><strong>GameShark/AR/CodeBreaker → raw/.pnach/CE:</strong> códigos de cheat device costumam ser criptografados (AR v1/GameShark v1, ARMAX, CodeBreaker v1+/v7+, GameShark v3-4/Xploder têm criptos distintas). Converta com OmniConvert/OmniConvertCS para RAW (tipicamente começa com <code>0/1/2/D/E</code>), remova o master/enable code (desnecessário no PCSX2/CE) e formate como <code>.pnach</code> ou some a base EEmem no CE.</li>
+      <li><strong>Raw → cheat device:</strong> criptografar no formato do aparelho e adicionar o master code daquela build. Sem o master code correto da SLPM-65023 — <strong>não encontrado</strong> — código de hardware não está pronto para uso.</li>
+      <li><strong>CE → .pnach:</strong> offset EE = endereço no CE − base; escolha o tipo pelo tamanho; valor em hex. Freeze no CE ≈ <code>patch=1</code> (aplicado continuamente); patch único de instrução pode precisar só na inicialização, mas <code>patch=1</code> é o padrão seguro para variáveis.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 6. CONVERSOR ============ -->
+  <section id="conversor">
+    <h2><span class="no">VI</span>Conversor de endereços</h2>
+    <p class="sub">Para ajeitar a sua tabela: converte entre endereço EE, endereço absoluto do PCSX2 antigo (base <code>0x20000000</code>), expressão <code>[EEmem]</code> do PCSX2 1.7+ e linha <code>.pnach</code>. Já vem preenchido com os Red Orbs da trial.</p>
+
+    <div class="conv">
+      <h3>EE ⇄ processo ⇄ .pnach</h3>
+      <div class="conv-grid">
+        <div class="field">
+          <label for="cv-addr">Endereço (hex)</label>
+          <input id="cv-addr" value="0085AF60" spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="cv-from">Esse endereço é…</label>
+          <select id="cv-from">
+            <option value="ee" selected>EE (0x00000000–0x01FFFFFF)</option>
+            <option value="abs">Absoluto no processo (PCSX2 ≤ 1.6)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cv-type">Tamanho</label>
+          <select id="cv-type">
+            <option value="0">Byte (1 byte) — tipo 0</option>
+            <option value="1">Short (2 bytes) — tipo 1</option>
+            <option value="2" selected>Word (4 bytes) — tipo 2</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cv-val">Valor p/ .pnach (hex)</label>
+          <input id="cv-val" value="0000270F" spellcheck="false" autocomplete="off" />
+        </div>
+      </div>
+      <p class="err" id="cv-err" role="alert"></p>
+      <div class="conv-out" id="cv-out"></div>
+      <p class="small" style="margin:14px 0 0">Exemplos da trial: Red Orbs <code>0085AF60</code> word; HP <code>003EEC66</code> short, valor <code>000003E8</code> (1000). O nome do arquivo <code>.pnach</code> é o Game CRC que o PCSX2 mostra ao rodar — não encontrado na pesquisa.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. OUTRAS VERSÕES ============ -->
+  <section id="outras">
+    <h2><span class="no">VII</span>Outras versões — referência, não receita</h2>
+    <p class="sub">Códigos abundantes existem para a demo NA/PAL, o jogo final e a HD Collection. Eles servem como <strong>hipótese de estrutura</strong> (onde procurar, que tipo de valor esperar) e <strong>não devem ser aplicados à SLPM-65023</strong> esperando os mesmos endereços.</p>
+
+    <details>
+      <summary>Demo norte-americana (missões 2–4) — GameShark criptografado <span class="tag gold">outra versão</span></summary>
+      <div class="body">
+        <p>Kyle Jackson / GameFAQs, 2001-09-06; fonte GameShark.com, confirmado por “Pierce”. O GameHacking atribui 6 códigos de “Devil May Cry [Demo] (NTSC-U)” à InterAct. <strong>Todos os GameShark de demo encontrados são desta família</strong> (Ver.2/NA/PAL), não da SLPM-65023.</p>
+        <div class="codeblock"><pre>(M) Master            EC8783C0 1446A6EC
+Inf Health            4CD98ECA 1456E4FD
+Max Red Orbs          0CFC3934 1456E7A6
+                      4CFC3934 1456E404
+Inf Magic             4CD9925A 1456E67D
+Acid Mode             4CFC2F96 1456E7A6
+Master All Moves      4CFC3926 145630A5  <span class="cm">(moves indisponíveis na demo, descrições em japonês)</span></pre></div>
+        <p class="small">Fonte: <a href="https://Gamefaqs.gamespot.com/ps2/445101-devil-may-cry/faqs/13772" target="_blank" rel="noopener">GameFAQs — FAQ 13772</a> · <a href="https://gamehacking.org/hackers/InterAct/ps2/3" target="_blank" rel="noopener">GameHacking / InterAct</a></p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Demo PAL SLED-50359 — códigos raw (compilação no Scribd) <span class="tag gold">outra versão</span></summary>
+      <div class="body">
+        <p>Compilação de autor não identificado, em formato raw tipo ps2rd — utilizável em cheat device/<code>.pnach</code> <em>daquela</em> build. Linhas marcadas “comentado” vêm assim na compilação.</p>
+        <div class="codeblock"><pre>Mastercode            F0100098 0000000E
+PAL2NTSC              20100190 24120002  <span class="cm">(comentado)</span>
+Infinite Health       204E0C24 07D00000  <span class="cm">(comentado)</span>
+Infinite DT           104E0FB4 00004B00  <span class="cm">(comentado)</span>
+Moon Jump             D06EC3E2 00001000
+                      204E0E6C 4238CCCE  <span class="cm">(comentado)</span>
+Infinite Health (All) 201A75D0 03E00008
+                      201A75D4 00000000</pre></div>
+        <p class="small">Fonte: <a href="https://www.scribd.com/doc/270999269/Cheats-for-resident-live-5-and-4" target="_blank" rel="noopener">Scribd — compilação de cheats</a></p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Jogo final NTSC-U e HD Collection PC <span class="tag gold">outra versão</span></summary>
+      <div class="body">
+        <p><strong>Final NTSC-U</strong> (exemplos <code>.pnach</code>/GameHacking): HP <code>105B8256 00000BB8</code>; DT <code>105B85F2</code>/<code>105B85F6 000003E8</code>; invencibilidade por patch em <code>20152560</code>/<code>20152564</code>. O fórum do GameHacking documenta, para o final, mission modifier, animation selector etc. — útil como hipótese de estrutura (byte de missão/animação perto de outros bytes de estado), <strong>não</strong> como endereço da trial.</p>
+        <p><strong>HD Collection PC</strong> (EyeOfTheMind86 / FearLess, processo <code>dmc1.exe</code>): HP/DT/itens/armas/inventário/debug. A estrutura conceitual — armas e itens compartilham slots, armas antes de consumíveis/key items, segundo a tabela — pode inspirar a busca, sem portabilidade de endereços.</p>
+        <p class="small">Fontes: <a href="https://forum.gamehacking.org/forum/video-game-hacking-and-development/retro-hacking/3208-devil-may-cry-1" target="_blank" rel="noopener">Fórum GameHacking — Devil May Cry 1</a> · <a href="https://fearlessrevolution.com/viewtopic.php?t=29980" target="_blank" rel="noopener">FearLess — tabela HD Collection</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ 8. VERSÕES ============ -->
+  <section id="versoes">
+    <h2><span class="no">VIII</span>Qual build é qual</h2>
+    <p class="sub">A distinção que decide se um código serve ou não. Endereços não transferem entre nenhuma destas builds e a trial.</p>
+
+    <div class="timeline">
+      <div class="ev">
+        <div class="when">mar/2001</div>
+        <div class="what"><strong>SLPM-65023 — Trial Edition original (o alvo).</strong>
+          <p>22/03/2001 segundo a Weblio, acompanhando <em>Biohazard CODE:Veronica Complete</em>; EXE datado de 2001-01-20 (Redump). Sem sistema de missões: ~missão 1 → híbrido 2/5 → parte da 3, termina antes de lutar com o Phantom. Force Edge com modos Air (raio, selecionável) e Terra (fogo, não selecionável); sem Divinity Statues/compra, key items equipáveis manualmente, UI/HUD próprios, Dante sem casaco longo. Há ainda prensagem em box de aniversário com catálogo SLPM-65024/65025 (Crimson Ceremony/Vimm listam a SLPM-65025 associada) — mesma build presumida, <strong>não confirmado</strong> se o ELF é idêntico.</p>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="when">ago–set/2001</div>
+        <div class="what"><strong>Ver.2 e demos ocidentais.</strong>
+          <p>Ver.2 JP SLPM-61008/SLPM-61010, NA SLUS-29009, PAL SLED-50359: build próxima do final, missões 2–4, Alastor desde o início, lojas/Divinity Statues, termina após a intro de Nelo Angelo. Uma fonte japonesa menciona ainda uma “Ver.3” de vitrine (Sony Building Ginza, com tiro no pulo) sem serial público encontrado.</p>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="when">2001 →</div>
+        <div class="what"><strong>Jogo final.</strong>
+          <p>JP SLPM-65038, NA SLUS-20216, PAL SLES-50358 etc. O episódio do PSX-Place confirma negativamente: patch da trial quebra o final japonês.</p>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="when">2012 / 2018</div>
+        <div class="what"><strong>HD Collection.</strong>
+          <p>PS3/360 em 2012; PC/PS4/XOne em 2018 (<code>dmc1.exe</code>). As tabelas do FearLess e o DDMK (serpentiem) são daí.</p>
+        </div>
+      </div>
+    </div>
+    <p class="small">Diferenças de conteúdo entre as demos: <a href="https://devilmaycry.fandom.com/wiki/Devil_May_Cry_Trial_Edition" target="_blank" rel="noopener">Devil May Cry Wiki — Trial Edition</a> (documentação de diferenças, sem memória) · <a href="https://arc.cuhrayzee.games/categories/beta-trial-versions/" target="_blank" rel="noopener">categoria beta/trial na .arc</a></p>
+  </section>
+
+  <!-- ============ 9. PERGUNTAS ABERTAS ============ -->
+  <section id="abertas">
+    <h2><span class="no">IX</span>Perguntas abertas</h2>
+    <p class="sub">O que a pesquisa não conseguiu verificar — e que, portanto, esta página não afirma.</p>
+    <ul class="tight">
+      <li><strong>Conteúdo, autor e data das duas tabelas da Cuhrayzee</strong> (a página não descreve; os arquivos não foram baixados).</li>
+      <li><strong>Método, ferramenta e endereços</strong> de A High Ordinator e de quem equipou a Terra / carregou salas.</li>
+      <li><strong>Room IDs, mission IDs, flags, equip index, DT, coordenadas, câmera, debug e IDs de inimigos</strong> da SLPM-65023: não documentados publicamente nas fontes encontradas.</li>
+      <li><strong>“Game CRC” do PCSX2</strong> para nomear o <code>.pnach</code> da SLPM-65023, e o <strong>master code</strong> GameShark/AR/CodeBreaker dela.</li>
+      <li>Se a <strong>SLPM-65025</strong> (box) tem ELF idêntico ao da SLPM-65023; e se o “Beta Griffon showcase” é trial ou final modificado.</li>
+      <li>Material em <strong>Discord/Twitter fechado</strong>, fóruns mortos/não indexados e blogs japoneses não indexados pode existir sem aparecer aqui.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 10. FONTES ============ -->
+  <section id="fontes">
+    <h2><span class="no">X</span>Fontes</h2>
+    <p class="sub">Todas lidas em 28/12/2026. “Índice” = lida pelo índice web; o canal e vídeos do A High Ordinator foram abertos ao vivo no navegador de pesquisa. Sem links de ISO/ROM/BIOS.</p>
+    <div class="filterrow">
+      <input id="src-filter" type="search" placeholder="Filtrar fontes… (ex.: artmoney, pnach, youtube)" aria-label="Filtrar fontes" />
+      <span class="small" id="src-count" aria-live="polite"></span>
+    </div>
+    <ul class="srclist" id="src-list">
+      <li><span class="what">Cuhrayzee (.arc) — tabelas Cheat Engine da trial (índice)</span><a href="https://arc.cuhrayzee.games/entries/mods/devil-may-cry-trial-edition-cheat-engine/" target="_blank" rel="noopener">arc.cuhrayzee.games/entries/mods/devil-may-cry-trial-edition-cheat-engine/</a></li>
+      <li><span class="what">Cuhrayzee (.arc) — Trial Edition e categoria beta/trial (índice)</span><a href="https://arc.cuhrayzee.games/entries/beta-trial-versions/devil-may-cry-trial-edition/" target="_blank" rel="noopener">arc.cuhrayzee.games/entries/beta-trial-versions/devil-may-cry-trial-edition/</a><a href="https://arc.cuhrayzee.games/categories/beta-trial-versions/" target="_blank" rel="noopener">arc.cuhrayzee.games/categories/beta-trial-versions/</a></li>
+      <li><span class="what">ArtMoney — índice Sony PS2 e arquivo .amt da SLPM-65023 (índice)</span><a href="https://www.artmoney.ru/et_sony2_5.htm" target="_blank" rel="noopener">artmoney.ru/et_sony2_5.htm</a><a href="https://www.artmoney.ru/download.php?fol=SonyPS2&amp;name=Devil%20May%20Cry%20-%20Demo%20(NTSC-J)%20(SLPM-65023).amt" target="_blank" rel="noopener">artmoney.ru/download.php?…(SLPM-65023).amt</a></li>
+      <li><span class="what">PSX-Place — config Lua PS2-no-PS4 para SLPM-65023, pág. 263 (índice)</span><a href="https://www.psx-place.com/threads/research-ps2-emulator-configuration-on-ps4.16131/page-263" target="_blank" rel="noopener">psx-place.com/threads/research-ps2-emulator-configuration-on-ps4.16131/page-263</a></li>
+      <li><span class="what">A High Ordinator — canal e vídeos da trial (verificado ao vivo)</span><a href="https://www.youtube.com/@ahighordinator3961" target="_blank" rel="noopener">youtube.com/@ahighordinator3961</a><a href="https://www.youtube.com/watch?v=EI3cr674S9Q" target="_blank" rel="noopener">youtube.com/watch?v=EI3cr674S9Q</a><a href="https://www.youtube.com/watch?v=ZtBa775tdTE" target="_blank" rel="noopener">youtube.com/watch?v=ZtBa775tdTE</a></li>
+      <li><span class="what">Devil May Cry Wiki (Fandom) — diferenças da Trial Edition (índice)</span><a href="https://devilmaycry.fandom.com/wiki/Devil_May_Cry_Trial_Edition" target="_blank" rel="noopener">devilmaycry.fandom.com/wiki/Devil_May_Cry_Trial_Edition</a></li>
+      <li><span class="what">TV Tropes — trivia de Devil May Cry 1 (índice)</span><a href="https://tvtropes.org/pmwiki/pmwiki.php/Trivia/DevilMayCry1" target="_blank" rel="noopener">tvtropes.org/pmwiki/pmwiki.php/Trivia/DevilMayCry1</a></li>
+      <li><span class="what">GameFAQs — GameShark da demo NA, Kyle Jackson 2001 (índice)</span><a href="https://Gamefaqs.gamespot.com/ps2/445101-devil-may-cry/faqs/13772" target="_blank" rel="noopener">gamefaqs.gamespot.com/ps2/445101-devil-may-cry/faqs/13772</a></li>
+      <li><span class="what">Scribd — compilação de códigos raw da demo PAL (índice)</span><a href="https://www.scribd.com/doc/270999269/Cheats-for-resident-live-5-and-4" target="_blank" rel="noopener">scribd.com/doc/270999269/Cheats-for-resident-live-5-and-4</a></li>
+      <li><span class="what">GameHacking — códigos InterAct e tópico do DMC1 final (índice)</span><a href="https://gamehacking.org/hackers/InterAct/ps2/3" target="_blank" rel="noopener">gamehacking.org/hackers/InterAct/ps2/3</a><a href="https://forum.gamehacking.org/forum/video-game-hacking-and-development/retro-hacking/3208-devil-may-cry-1" target="_blank" rel="noopener">forum.gamehacking.org/…/3208-devil-may-cry-1</a></li>
+      <li><span class="what">FearLess — tabela Cheat Engine da HD Collection PC (índice)</span><a href="https://fearlessrevolution.com/viewtopic.php?t=29980" target="_blank" rel="noopener">fearlessrevolution.com/viewtopic.php?t=29980</a></li>
+      <li><span class="what">NightFyre — EEmem no PCSX2 1.7+ (índice)</span><a href="https://nightfyre.github.io/PCSX2_Trainer/" target="_blank" rel="noopener">nightfyre.github.io/PCSX2_Trainer/</a></li>
+      <li><span class="what">SlyMods — guia de .pnach e emurpm (índice)</span><a href="https://slymods.info/wiki/Guide:Writing_pnach_files" target="_blank" rel="noopener">slymods.info/wiki/Guide:Writing_pnach_files</a></li>
+      <li><span class="what">OmniConvertCS (SkillerCMP) — conversão de códigos (índice)</span><a href="https://github.com/SkillerCMP/OmniConvertCS/tree/V1.04.1" target="_blank" rel="noopener">github.com/SkillerCMP/OmniConvertCS/tree/V1.04.1</a></li>
+      <li><span class="what">Redump — disco SLPM-65023 (índice)</span><a href="http://redump.org/disc/13124/" target="_blank" rel="noopener">redump.org/disc/13124/</a></li>
+      <li><span class="what">Weblio — histórico japonês das demos (índice)</span><a href="https://www.weblio.jp/content/%E3%83%87%E3%83%93%E3%83%AB%E3%83%A1%E3%82%A4%E3%82%AF%E3%83%A9%E3%82%A4" target="_blank" rel="noopener">weblio.jp/content/デビルメイクライ</a></li>
+      <li><span class="what">Unseen64 — beta de Devil May Cry (índice)</span><a href="https://www.unseen64.net/2008/04/15/devil-may-cry-beta/" target="_blank" rel="noopener">unseen64.net/2008/04/15/devil-may-cry-beta/</a></li>
+      <li><span class="what">DevilNeverCry / L U I G I — reels sobre a trial e a Terra</span><a href="https://www.instagram.com/reel/Df3VhNJE7Nv/" target="_blank" rel="noopener">instagram.com/reel/Df3VhNJE7Nv/</a><a href="https://www.instagram.com/reel/DGbDZmuIzZi/" target="_blank" rel="noopener">instagram.com/reel/DGbDZmuIzZi/</a></li>
+      <li><span class="what">NeoGAF — respostas de Kamiya sobre portas extras e Terra</span><a href="https://www.neogaf.com/threads/hideki-kamiya-annoyed-on-twitter-tells-fanboy-to-use-his-own-brain.409960/" target="_blank" rel="noopener">neogaf.com/threads/hideki-kamiya-annoyed-on-twitter…409960/</a></li>
+      <li><span class="what">RetroAchievements — hub da Trial Edition Demo (0 conquistas)</span><a href="https://retroachievements.org/hub/5901" target="_blank" rel="noopener">retroachievements.org/hub/5901</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Dossiê montado a partir de pesquisa web de 28/12/2026 (EN/PT/JP). Valores derivados — linhas <code>.pnach</code> e conversões — estão marcados como inferência onde aparecem; todo o resto traz a fonte ao lado. Se um dia o conteúdo das tabelas da Cuhrayzee for inspecionado, a seção II é a que muda.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+  function copyText(text, btn){
+    function done(){
+      showToast("Copiado: " + text.split("\n")[0] + (text.indexOf("\n") > -1 ? " …" : ""));
+      if (btn){ var old = btn.textContent; btn.textContent = "copiado ✓"; btn.classList.add("done");
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove("done"); }, 1800); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ showToast("Não consegui copiar — selecione o texto manualmente."); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-copy]") : null;
+    if (btn) copyText(btn.getAttribute("data-copy"), btn);
+  });
+
+  /* ---------- conversor ---------- */
+  var addrEl = document.getElementById("cv-addr"),
+      fromEl = document.getElementById("cv-from"),
+      typeEl = document.getElementById("cv-type"),
+      valEl  = document.getElementById("cv-val"),
+      errEl  = document.getElementById("cv-err"),
+      outEl  = document.getElementById("cv-out");
+  var OLD_BASE = 0x20000000, EE_SIZE = 0x02000000;
+  function hex(n, pad){
+    var s = (n >>> 0).toString(16).toUpperCase();
+    while (s.length < (pad || 8)) s = "0" + s;
+    return s;
+  }
+  function parseHex(str){
+    var s = String(str).trim().replace(/^0x/i, "").replace(/[\s_]/g, "");
+    if (!s || !/^[0-9a-fA-F]+$/.test(s)) return null;
+    var n = parseInt(s, 16);
+    return isFinite(n) ? n : null;
+  }
+  function row(label, value){
+    return '<div class="outrow"><span class="k">' + label + '</span>' +
+           '<span class="v">' + value + '</span>' +
+           '<button class="copy" data-copy="' + value + '">copiar</button></div>';
+  }
+  function convert(){
+    var raw = parseHex(addrEl.value), val = parseHex(valEl.value);
+    errEl.textContent = ""; outEl.innerHTML = "";
+    if (raw === null){ errEl.textContent = "Endereço inválido — use só dígitos hexadecimais (0–9, A–F)."; return; }
+    var ee;
+    if (fromEl.value === "ee"){
+      ee = raw;
+      if (ee >= EE_SIZE){ errEl.textContent = "Fora da EE RAM: endereço EE vai de 00000000 a 01FFFFFF. Se esse é um endereço do processo antigo, troque o campo “Esse endereço é…”."; return; }
+    } else {
+      if (raw < OLD_BASE || raw >= OLD_BASE + EE_SIZE){
+        errEl.textContent = "Endereço absoluto fora da faixa do PCSX2 antigo (20000000–21FFFFFF). No PCSX2 1.7+ a base é dinâmica — use a expressão [EEmem] com o offset EE.";
+        return;
+      }
+      ee = raw - OLD_BASE;
+    }
+    if (val === null || val > 0xFFFFFFFF){ errEl.textContent = "Valor inválido — hex de até 8 dígitos."; return; }
+    var type = parseInt(typeEl.value, 10);
+    var pnachCode = (type << 28) | ee;
+    outEl.innerHTML =
+      row("Endereço EE", "0x" + hex(ee)) +
+      row("PCSX2 ≤ 1.6 (absoluto)", "0x" + hex(OLD_BASE + ee)) +
+      row("PCSX2 1.7+ (Cheat Engine)", "[EEmem]+" + hex(ee)) +
+      row("Linha .pnach", "patch=1,EE," + hex(pnachCode) + ",extended," + hex(val));
+  }
+  [addrEl, fromEl, typeEl, valEl].forEach(function(el){
+    el.addEventListener("input", convert);
+    el.addEventListener("change", convert);
+  });
+  convert();
+
+  /* ---------- filtro de fontes ---------- */
+  var filterEl = document.getElementById("src-filter"),
+      items = Array.prototype.slice.call(document.querySelectorAll("#src-list li")),
+      countEl = document.getElementById("src-count");
+  function applyFilter(){
+    var q = filterEl.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function(li){
+      var hit = !q || li.textContent.toLowerCase().indexOf(q) > -1;
+      li.classList.toggle("hidden", !hit);
+      if (hit) shown++;
+    });
+    countEl.textContent = q ? shown + " de " + items.length + " fontes" : items.length + " fontes";
+  }
+  filterEl.addEventListener("input", applyFilter);
+  applyFilter();
+})();
+</script>
+</body>
+</html>
