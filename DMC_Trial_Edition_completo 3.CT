@@ -1,0 +1,345 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CheatTable CheatEngineTableVersion="42">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>3000</ID>
+      <Description>"Noclip / voar (Numpad 0 liga e desliga)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+
+-- AJUSTES (offsets X e Z sao uma hipotese: os vizinhos da altura)
+local OFF_X, OFF_ALT, OFF_Z = 0x3EDCE0, 0x3EDCE4, 0x3EDCE8
+noclipPasso = noclipPasso or 20  -- velocidade inicial (fica salva ao desligar)
+local SINAL = 1      -- troque para -1 se subir/descer vier invertido
+
+local function addr(off)
+  local base = readPointer("EEMem")
+  if base and base ~= 0 then return base + off end
+end
+
+local function mover(off, delta)
+  local a = addr(off)
+  local v = a and readFloat(a)
+  if v then writeFloat(a, v + delta) end
+end
+
+local inicio = addr(OFF_ALT)
+local altura = inicio and readFloat(inicio)
+if not altura then error("Nao consegui ler a posicao. O jogo esta rodando?") end
+print("Noclip ligado. Altura inicial: " .. altura)
+
+if noclipTimer then noclipTimer.destroy() end
+noclipTimer = createTimer(getMainForm())
+noclipTimer.Interval = 10
+local segurando = false
+noclipTimer.OnTimer = function()
+  -- Numpad + acelera, Numpad - desacelera (um ajuste por toque)
+  local mais, menos = isKeyPressed(VK_ADD), isKeyPressed(VK_SUBTRACT)
+  if (mais or menos) and not segurando then
+    if mais then noclipPasso = math.min(noclipPasso * 2, 640)
+    else noclipPasso = math.max(noclipPasso / 2, 1.25) end
+    print("Velocidade do noclip: " .. noclipPasso)
+  end
+  segurando = mais or menos
+  if isKeyPressed(VK_NUMPAD9) then altura = altura + noclipPasso * SINAL end
+  if isKeyPressed(VK_NUMPAD3) then altura = altura - noclipPasso * SINAL end
+  local a = addr(OFF_ALT)
+  if a then writeFloat(a, altura) end   -- regrava sempre para nao cair
+
+  if isKeyPressed(VK_NUMPAD4) then mover(OFF_X, -noclipPasso) end
+  if isKeyPressed(VK_NUMPAD6) then mover(OFF_X,  noclipPasso) end
+  if isKeyPressed(VK_NUMPAD8) then mover(OFF_Z,  noclipPasso) end
+  if isKeyPressed(VK_NUMPAD2) then mover(OFF_Z, -noclipPasso) end
+end
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if noclipTimer then
+  noclipTimer.destroy()
+  noclipTimer = nil
+end
+{$asm}
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>96</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"Red Orb"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>2 Bytes</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x85AF60</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>2000</ID>
+      <Description>"HP (O = 1000)"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>2 Bytes</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x3EEC66</Offset>
+      </Offsets>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Set Value</Action>
+          <Keys>
+            <Key>79</Key>
+          </Keys>
+          <Value>1000</Value>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>7</ID>
+      <Description>"DT #1"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>2 Bytes</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x3EEF68</Offset>
+      </Offsets>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Set Value</Action>
+          <Keys>
+            <Key>80</Key>
+          </Keys>
+          <Value>360</Value>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>6</ID>
+          <Description>"DT #2"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>2 Bytes</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x3EEF6C</Offset>
+          </Offsets>
+          <Hotkeys>
+            <Hotkey>
+              <Action>Set Value</Action>
+              <Keys>
+                <Key>80</Key>
+              </Keys>
+              <Value>1200</Value>
+              <ID>0</ID>
+            </Hotkey>
+          </Hotkeys>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>5</ID>
+      <Description>"Firearms"</Description>
+      <ShowAsHex>1</ShowAsHex>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x62C98F</Offset>
+      </Offsets>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Set Value</Action>
+          <Keys>
+            <Key>221</Key>
+          </Keys>
+          <Value>04</Value>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>3</ID>
+      <Description>"Force Equip Terra (Hover on it in Weapon Menu, Then Press Hotkey)"</Description>
+      <ShowAsHex>1</ShowAsHex>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x62BF18</Offset>
+      </Offsets>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Set Value</Action>
+          <Keys>
+            <Key>219</Key>
+          </Keys>
+          <Value>02</Value>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>1000</ID>
+      <Description>"Extras da tabela antiga (Trial)"</Description>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>1002</ID>
+          <Description>"Gun modifier"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x3EEFB8</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1003</ID>
+          <Description>"Sword Modifier"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x3EEF66</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1004</ID>
+          <Description>"Hide weapons??"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x3EEFB4</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1005</ID>
+          <Description>"ItemSlot1 modifier (must grab another item first)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x62C793</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1006</ID>
+          <Description>"Main menu cursor"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x5D288C</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1007</ID>
+          <Description>"Dante Z position"</Description>
+          <VariableType>Float</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x3EDCE4</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1008</ID>
+          <Description>"Door Mod"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x5CFE20</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>1001</ID>
+      <Description>"RETAIL (outra versao do jogo - nao testado)"</Description>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>1009</ID>
+          <Description>"RETAIL: Door Mod"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x75239C</Offset>
+          </Offsets>
+          <Hotkeys>
+            <Hotkey>
+              <Action>Increase Value</Action>
+              <Keys>
+                <Key>65</Key>
+              </Keys>
+              <Value>1</Value>
+              <ID>0</ID>
+            </Hotkey>
+          </Hotkeys>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1010</ID>
+          <Description>"RETAIL: orbs"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x754624</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1011</ID>
+          <Description>"RETAIL: gun modifier"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x5B8650</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1012</ID>
+          <Description>"RETAIL: sword modifier"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x5B85F0</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1013</ID>
+          <Description>"RETAIL: ItemMod (Slot 1)"</Description>
+          <VariableType>Array of byte</VariableType>
+          <ByteLength>3</ByteLength>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x754250</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1014</ID>
+          <Description>"RETAIL: GunItemMod (GunSlot 1)"</Description>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x754241</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1015</ID>
+          <Description>"RETAIL: A0=ItemScreen  A1=Shop (press start)"</Description>
+          <ShowAsHex>1</ShowAsHex>
+          <VariableType>Byte</VariableType>
+          <Address>EEMem</Address>
+          <Offsets>
+            <Offset>0x753E59</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols />
+</CheatTable>
