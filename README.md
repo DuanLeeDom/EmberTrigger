@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="trigger_menu.png" width="220" alt="EmberTrigger logo: a winged fire sword behind green and red lettering">
+  <img src="trigger_menu.png" width="320" alt="EmberTrigger logo: a winged fire sword behind green and red lettering">
 </p>
 
 <h1 align="center">EmberTrigger</h1>
@@ -37,10 +37,22 @@
 | Devil Trigger | `P` sets both DT values | In the table |
 | Weapons | Firearms (`]`) and forced Terra equip (`[`), US key layout | In the table |
 | Noclip | Numpad `0` toggles, `8 2 4 6` move, `9 3` up and down, `+ -` speed | Experimental |
+| Free camera | Numpad `.` toggles; the game still pulls the camera back | Experimental |
 | Extras | Sword, gun and item slot values, door and menu values | Unverified |
 | Visual patches | No borders, blur, shadow or cathedral light; hide world renderer | Unverified |
 
 Entries labelled `RETAIL` in the table target another game version and are not expected to work on the trial.
+
+## Known behaviors
+
+### 999 Red Orbs: endless Devil Trigger
+
+With the Red Orbs value (`EEMem + 0x85AF60`, 2 bytes) at **999 or higher**:
+
+- Devil Trigger never runs out.
+- Health keeps recovering. Dante **still takes damage**, so this is not invincibility.
+
+The recovery is probably a side effect: Devil Trigger itself restores health while active. **Why the orb count affects the gauge is still unknown.** If you have investigated it, please open an issue.
 
 ## Get started
 
@@ -80,7 +92,7 @@ Older tables that use fixed `0x20xxxxxx` addresses can be ported by subtracting 
 - [ ] Standalone mod menu with a graphical interface
 - [ ] Item and inventory editor
 - [ ] Research room IDs to load unused maps
-- [ ] Camera controls
+- [ ] Stop the game from overwriting the camera
 
 ## Contributing
 
