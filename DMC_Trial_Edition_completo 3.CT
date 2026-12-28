@@ -2,6 +2,223 @@
 <CheatTable CheatEngineTableVersion="42">
   <CheatEntries>
     <CheatEntry>
+      <ID>6000</ID>
+      <Description>"Camera livre (Numpad . liga e desliga)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+local base = readPointer("EEMem")
+if not base or base == 0 then error("EEMem nao encontrado. O jogo esta rodando?") end
+local off = {x = 0x5CFFD0, y = 0x5CFFD4, z = 0x5CFFD8}  -- x e uma hipotese
+local pos = {}
+for k, o in pairs(off) do
+  pos[k] = readFloat(base + o)
+  if not pos[k] then error("Nao consegui ler a camera.") end
+end
+camPasso = camPasso or 20
+camAtiva = true
+if freeTimer then freeTimer.destroy() end
+freeTimer = createTimer(getMainForm())
+freeTimer.Interval = 1
+local segurando = false
+freeTimer.OnTimer = function()
+  local mais, menos = isKeyPressed(VK_ADD), isKeyPressed(VK_SUBTRACT)
+  if (mais or menos) and not segurando then
+    camPasso = mais and math.min(camPasso * 2, 640) or math.max(camPasso / 2, 1.25)
+    print("Velocidade da camera: " .. camPasso)
+  end
+  segurando = mais or menos
+  -- o timer roda muito rapido, por isso o passo e dividido por 10
+  local d = camPasso / 10
+  if isKeyPressed(VK_NUMPAD4) then pos.x = pos.x - d end
+  if isKeyPressed(VK_NUMPAD6) then pos.x = pos.x + d end
+  if isKeyPressed(VK_NUMPAD8) then pos.z = pos.z + d end
+  if isKeyPressed(VK_NUMPAD2) then pos.z = pos.z - d end
+  if isKeyPressed(VK_NUMPAD9) then pos.y = pos.y + d end
+  if isKeyPressed(VK_NUMPAD3) then pos.y = pos.y - d end
+  for k, o in pairs(off) do writeFloat(base + o, pos[k]) end
+end
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if freeTimer then freeTimer.destroy(); freeTimer = nil end
+camAtiva = false
+{$asm}
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>110</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>6001</ID>
+      <Description>"Camera X (a confirmar)"</Description>
+      <VariableType>Float</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x5CFFD0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>6002</ID>
+      <Description>"Camera Y"</Description>
+      <VariableType>Float</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x5CFFD4</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>6003</ID>
+      <Description>"Camera Z"</Description>
+      <VariableType>Float</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x5CFFD8</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>5000</ID>
+      <Description>"Buscador de camera (abre uma janela)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if camForm then camForm.destroy(); camForm = nil end
+local scan, lista, pronto, cand, metade, teste
+
+local form = createForm(false)
+camForm = form
+form.Caption = "Buscador de camera"
+form.Width, form.Height = 340, 440
+local info = createLabel(form)
+info.Left, info.Top = 10, 10
+info.Caption = "Clique em 1 para comecar."
+
+local function eebase()
+  local b = readPointer("EEMem")
+  if not b or b == 0 then error("EEMem nao encontrado. Anexe ao PCSX2 com o jogo rodando.") end
+  return b
+end
+
+local function contar()
+  cand, metade = nil, nil
+  scan.waitTillDone()
+  lista.initialize()
+  info.Caption = "Candidatos: " .. lista.Count
+end
+
+local function botao(texto, top, acao)
+  local b = createButton(form)
+  b.Caption = texto
+  b.Left, b.Top, b.Width, b.Height = 10, top, 320, 36
+  b.OnClick = acao
+end
+
+botao("1. Primeiro scan (memoria toda)", 40, function()
+  local base = eebase()
+  if lista then lista.destroy() end
+  if scan then scan.destroy() end
+  scan = createMemScan()
+  lista = createFoundList(scan)
+  scan.firstScan(soUnknownValue, vtSingle, rtRounded, "", "",
+    base, base + 0x1FFFFFF, "", fsmAligned, "4", false, false, false, false)
+  contar()
+  pronto = true
+end)
+
+local function proximo(tipo)
+  if not pronto then showMessage("Faca o primeiro scan antes.") return end
+  lista.deinitialize()
+  scan.nextScan(tipo, rtRounded, "", "", false, false, false, false, false)
+  contar()
+end
+botao("2. A camera MUDOU", 84, function() proximo(soChanged) end)
+botao("3. A camera NAO mudou", 128, function() proximo(soUnchanged) end)
+
+botao("4. Mostrar candidatos na tabela", 172, function()
+  if not pronto then showMessage("Faca o primeiro scan antes.") return end
+  local base, al = eebase(), getAddressList()
+  local offs = cand
+  if not offs then
+    if lista.Count &gt; 1000 then showMessage("Ainda ha " .. lista.Count .. ". Filtre mais.") return end
+    offs = {}
+    for i = 0, lista.Count - 1 do offs[#offs+1] = tonumber(lista.Address[i], 16) - base end
+  end
+  for _, off in ipairs(offs) do
+    local r = al.createMemoryRecord()
+    r.Description = string.format("Camera? 0x%X", off)
+    r.Address = "EEMem"
+    r.OffsetCount = 1
+    r.Offset[0] = off
+    r.Type = vtSingle
+  end
+end)
+
+botao("5. Testar metade (mexe por 3 segundos)", 216, function()
+  if not pronto then showMessage("Faca o primeiro scan antes.") return end
+  if teste then return end
+  local base = eebase()
+  if not cand then
+    if lista.Count &gt; 5000 then showMessage("Filtre ate menos de 5000 antes.") return end
+    cand = {}
+    for i = 0, lista.Count - 1 do
+      local a = tonumber(lista.Address[i], 16)
+      local v = readFloat(a)
+      -- descarta lixo: NaN, numeros minusculos ou gigantes
+      if v and v == v and math.abs(v) &gt; 0.001 and math.abs(v) &lt; 1000000 then cand[#cand+1] = a - base end
+    end
+  end
+  metade = {}
+  for i = 1, math.ceil(#cand / 2) do metade[i] = cand[i] end
+  local orig = {}
+  for _, off in ipairs(metade) do orig[off] = readFloat(base + off) end
+  local voltas = 0
+  teste = createTimer(form)
+  teste.Interval = 10
+  teste.OnTimer = function()
+    voltas = voltas + 1
+    for off, v in pairs(orig) do
+      if voltas &lt; 200 then writeFloat(base + off, v + math.max(math.abs(v) * 0.3, 0.5))
+      else writeFloat(base + off, v) end
+    end
+    if voltas &gt;= 200 then
+      teste.destroy(); teste = nil
+      info.Caption = "A imagem mexeu? Testados " .. #metade .. " de " .. #cand
+    end
+  end
+  info.Caption = "Testando " .. #metade .. "... olhe o jogo"
+end)
+
+local function responder(mexeu)
+  if not metade or teste then showMessage("Faca o teste (5) primeiro.") return end
+  local novo = {}
+  if mexeu then novo = metade
+  else for i = #metade + 1, #cand do novo[#novo+1] = cand[i] end end
+  cand, metade = novo, nil
+  info.Caption = "Restam " .. #cand
+end
+botao("6. MEXEU", 260, function() responder(true) end)
+botao("7. NAO mexeu", 304, function() responder(false) end)
+form.show()
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if camForm then camForm.destroy(); camForm = nil end
+{$asm}
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
       <ID>3000</ID>
       <Description>"Noclip / voar (Numpad 0 liga e desliga)"</Description>
       <VariableType>Auto Assembler Script</VariableType>
@@ -35,6 +252,9 @@ noclipTimer = createTimer(getMainForm())
 noclipTimer.Interval = 10
 local segurando = false
 noclipTimer.OnTimer = function()
+  local function isKeyPressed(k)  -- camera livre ligada: teclas sao dela
+    return not camAtiva and _G.isKeyPressed(k)
+  end
   -- Numpad + acelera, Numpad - desacelera (um ajuste por toque)
   local mais, menos = isKeyPressed(VK_ADD), isKeyPressed(VK_SUBTRACT)
   if (mais or menos) and not segurando then
@@ -73,6 +293,24 @@ end
           <ID>0</ID>
         </Hotkey>
       </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>4000</ID>
+      <Description>"Dante X (a confirmar)"</Description>
+      <VariableType>Float</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x3EDCE0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>4001</ID>
+      <Description>"Dante Z (a confirmar)"</Description>
+      <VariableType>Float</VariableType>
+      <Address>EEMem</Address>
+      <Offsets>
+        <Offset>0x3EDCE8</Offset>
+      </Offsets>
     </CheatEntry>
     <CheatEntry>
       <ID>0</ID>
@@ -240,7 +478,7 @@ end
         </CheatEntry>
         <CheatEntry>
           <ID>1007</ID>
-          <Description>"Dante Z position"</Description>
+          <Description>"Dante altura (usada no noclip)"</Description>
           <VariableType>Float</VariableType>
           <Address>EEMem</Address>
           <Offsets>
