@@ -1,0 +1,50 @@
+# SLPM-65023: Trial Edition (Taikenban)
+
+- **Scope:** **Primary focus of the project.** Planned mod menu target.
+- **Region / platform:** Japan
+- **Type:** Demo
+- **Research status:** In research
+- **Table:** [`SLPM-65023_DMC_Trial_Edition_Taikenban_0-0-2.CT`](SLPM-65023_DMC_Trial_Edition_Taikenban_0-0-2.CT)
+
+## Current features
+
+| Feature | Controls | State |
+|---|---|---|
+| Set HP / Devil Trigger once | `O` / `P` | Working |
+| Infinite HP + DT, HP only, DT only | `Y`, `U`, `I` | Experimental |
+| Noclip | Numpad `0`; move `8 2 4 6`, `9 3`; speed `+ -` | Experimental |
+| Free camera | Numpad `.` | Experimental: the game pulls the camera back |
+| Camera finder and inventory identifier | Windows opened from the table | Experimental |
+| Visual patches | PCSX2 cheats list | Untested |
+
+`I` is often mapped to the triangle button in PCSX2's default keyboard layout; change the hotkey if it conflicts.
+
+## Findings
+
+Offsets are relative to `EEMem`. See the [status levels](../../docs/RESEARCH-GUIDE.md#status-levels).
+
+| Item | Offset | Type | Status |
+|---|---|---|---|
+| Red Orbs | `0x85AF60` | 2 bytes | Confirmed |
+| HP (1000) | `0x3EEC66` | 2 bytes | Confirmed |
+| Devil Trigger #1 (360) | `0x3EEF68` | see table | Confirmed |
+| Devil Trigger #2 (1200) | `0x3EEF6C` | see table | Confirmed |
+| Firearms | `0x62C98F` | see table | Confirmed |
+| Force equip Terra | `0x62BF18` | see table | Confirmed |
+| Camera Y, Z | `0x5CFFD4`, `0x5CFFD8` | float | Reported: the game overwrites them |
+| Camera X | `0x5CFFD0` | float | Hypothesis |
+| Dante X, height, Z | `0x3EDCE0`, `0x3EDCE4`, `0x3EDCE8` | float | Hypothesis |
+| Item slot 1 | `0x62C793` | byte | Reported |
+| Item slots 2-8, firearm slot 1 | `0x62C794`-`0x62C79A`, `0x62C784` | byte | Hypothesis |
+
+## Observed behaviour
+
+With Red Orbs at 999 or more, Devil Trigger does not run out and health keeps recovering. Dante still takes damage. The cause is unknown.
+
+## Unresolved
+
+Three Dante shadow addresses were recorded as absolute host addresses, which change between sessions. They were removed from the table and must be found again as `EEMem` offsets:
+
+- Sombra Dante: `28507ADDBE7`
+- sombra dante 2: `28507ADDBEB`
+- sombra dante: `28507ADDBE3`

@@ -1,0 +1,20 @@
+gametitle=Devil May Cry Trial Edition (SLPM-65023) CRC 97CB346A
+
+[No black borders]
+patch=1,EE,001655C8,word,64030000
+
+[No blur]
+patch=1,EE,00165A78,word,0000102D
+patch=1,EE,00165A7C,word,64020040
+
+[No Dante shadow]
+patch=1,EE,001E4CFC,word,64030000
+
+[No extra cathedral window light]
+patch=1,EE,002528A4,word,46000830
+patch=1,EE,002528AC,word,4500000A
+
+[Disable world renderer]
+patch=1,EE,001752FC,word,3C02437F
+patch=1,EE,00175308,word,00000000
+patch=1,EE,0017535C,word,AC20BD4C

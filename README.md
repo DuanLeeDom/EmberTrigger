@@ -5,106 +5,138 @@
 <h1 align="center">EmberTrigger</h1>
 
 <p align="center">
-  <b>Open the doors the demo kept shut.</b><br>
-  A community-made, open source memory toolkit for the Japanese<br>
-  <i>Devil May Cry Trial Edition</i> (SLPM-65023) running on PCSX2.
+  <b>Every version. Every byte that matters.</b><br>
+  An open source research and debugging project for <i>Devil May Cry</i> (2001):<br>
+  every PlayStation 2 release and the HD Collection on Steam.
 </p>
 
 <p align="center">
-  <img alt="Game: SLPM-65023" src="https://img.shields.io/badge/build-SLPM--65023-8b0000?style=flat-square">
-  <img alt="PCSX2 1.7+" src="https://img.shields.io/badge/PCSX2-1.7%2B-1f6feb?style=flat-square">
+  <img alt="Primary focus: SLPM-65023" src="https://img.shields.io/badge/primary%20focus-SLPM--65023-8b0000?style=flat-square">
+  <img alt="Targets: PS2 and Steam" src="https://img.shields.io/badge/targets-PS2%20%2B%20Steam-1f6feb?style=flat-square">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a3a3a?style=flat-square">
   <img alt="Status: early alpha" src="https://img.shields.io/badge/status-early%20alpha-d69e2e?style=flat-square">
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> ·
+  <a href="#primary-focus">Focus</a> ·
+  <a href="#scope">Scope</a> ·
   <a href="#get-started">Get started</a> ·
-  <a href="#how-it-works">How it works</a> ·
   <a href="#roadmap">Roadmap</a> ·
-  <a href="#legal-notice">Legal</a> ·
-  <a href="#license-and-credits">License</a>
+  <a href="docs/RESEARCH-GUIDE.md">Research guide</a> ·
+  <a href="#legal-notice">Legal</a>
 </p>
 
 > [!IMPORTANT]
-> EmberTrigger is **early alpha**. Today it is a Cheat Engine table and a PCSX2 patch file; the standalone mod menu is planned. Several addresses are still unverified. Make a save state before using them.
+> EmberTrigger is **early alpha**. It currently provides research tables and a patch file. The mod menu has not been built yet, and most versions have not been studied.
 
-## Features
+## Primary focus
 
-| Feature | Details | State |
+**Devil May Cry Trial Edition (`SLPM-65023`), running on PCSX2.**
+
+It is the earliest public build this project works with, which makes it a valuable window into the game before release. It may still hold unused or unfinished content that has not been documented, and finding it is the first goal:
+
+- unused maps, rooms and items;
+- debug functions and leftover settings;
+- memory that controls the player, camera, inventory and game state.
+
+These are research targets, not confirmed discoveries. Features and findings are documented in [`tables/SLPM-65023/`](tables/SLPM-65023/).
+
+## Project goal
+
+1. **Explore** the Trial Edition in depth.
+2. **Extend** the research to every PlayStation 2 release and the Steam HD Collection.
+3. **Document** each finding, one table per version, with a clear verification status.
+4. **Build a mod menu** with debugging tools, on top of verified findings only.
+
+## Scope
+
+The `tables/` folder is centred on **all PlayStation 2 versions of Devil May Cry** and the **HD Collection PC release on Steam**.
+
+| Coverage | Research tables | Future mod menu |
 |---|---|---|
-| Red Orbs and HP | Read, edit, freeze; `O` sets HP to 1000 | In the table |
-| Devil Trigger | `P` sets both DT values | In the table |
-| Weapons | Firearms (`]`) and forced Terra equip (`[`), US key layout | In the table |
-| Noclip | Numpad `0` toggles, `8 2 4 6` move, `9 3` up and down, `+ -` speed | Experimental |
-| Free camera | Numpad `.` toggles; the game still pulls the camera back | Experimental |
-| Extras | Sword, gun and item slot values, door and menu values | Unverified |
-| Visual patches | No borders, blur, shadow or cathedral light; hide world renderer | Unverified |
+| PlayStation 2, all versions | Core scope | **Yes** |
+| HD Collection, PC (Steam) | Core scope | **Yes** |
+| HD Collection, consoles | Community contributions welcome | No |
 
-Entries labelled `RETAIL` in the table target another game version and are not expected to work on the trial.
+### PlayStation 2
 
-## Known behaviors
+| Serial / folder | Edition | Region | Status |
+|---|---|---|---|
+| [SLPM-65023](tables/SLPM-65023/) | Trial Edition (Taikenban) | Japan | In research |
+| [SLPM-61008](tables/SLPM-61008/) | Trial Edition Ver. 2 (Taikenban 1) | Japan | Not started |
+| [SLPM-61010](tables/SLPM-61010/) | Trial Edition Ver. 2 (Taikenban 2) | Japan | Not started |
+| [SLUS-29009](tables/SLUS-29009/) | Demo | North America | Not started |
+| [SLED-50359](tables/SLED-50359/) | Demo | Europe | Not started |
+| [SLPM-65038](tables/SLPM-65038/) | Original retail | Japan | Not started |
+| [SLUS-20216](tables/SLUS-20216/) | Original retail | North America | Early research |
+| [SLES-50358](tables/SLES-50358/) | Original retail (multi-language) | Europe | Not started |
+| [SLPM-67502](tables/SLPM-67502/) | Korean retail | Korea | Not started |
+| [SLPM-66502](tables/SLPM-66502/) | Mega Hits! reissue | Japan | Not started |
+| [SLPM-74230](tables/SLPM-74230/) | PlayStation 2 the Best reissue | Japan | Not started |
 
-### 999 Red Orbs: endless Devil Trigger
+### HD Collection on Steam
 
-With the Red Orbs value (`EEMem + 0x85AF60`, 2 bytes) at **999 or higher**:
+| Folder | Edition | Platform | Status |
+|---|---|---|---|
+| [HD-Collection-Steam](tables/HD-Collection-Steam/) | HD Collection (2018) | PC (Steam) | Not started |
 
-- Devil Trigger never runs out.
-- Health keeps recovering. Dante **still takes damage**, so this is not invincibility.
+The Steam release is a different program: PS2 addresses are not expected to work on it, and it needs its own research.
 
-The recovery is probably a side effect: Devil Trigger itself restores health while active. **Why the orb count affects the gauge is still unknown.** If you have investigated it, please open an issue.
+### Other platforms
+
+Tables for these may be added to the repository. **The mod menu will not support them.**
+
+| Folder | Edition | Platform | Status |
+|---|---|---|---|
+| [HD-Collection-PS3](tables/HD-Collection-PS3/) | HD Collection (2012) | PlayStation 3 | Not started |
+| [HD-Collection-X360](tables/HD-Collection-X360/) | HD Collection (2012) | Xbox 360 | Not started |
+| [HD-Collection-PS4](tables/HD-Collection-PS4/) | HD Collection (2018) | PlayStation 4 | Not started |
+| [HD-Collection-XOne](tables/HD-Collection-XOne/) | HD Collection (2018) | Xbox One | Not started |
+
+If a release or revision is missing, please open an issue.
 
 ## Get started
 
-You need:
+You need [PCSX2](https://pcsx2.net/) 1.7 or newer, [Cheat Engine](https://www.cheatengine.org/) and **your own legally obtained copy** of the game.
 
-- [PCSX2](https://pcsx2.net/) 1.7 or newer
-- [Cheat Engine](https://www.cheatengine.org/)
-- **Your own legally obtained copy** of the game. None is provided here.
+1. Start the game and attach Cheat Engine to the PCSX2 process.
+2. Open the table from the folder matching **your game serial**, for example [`tables/SLPM-65023/`](tables/SLPM-65023/).
+3. Allow the table's Lua scripts if you want to use them. Read a script before running it.
+4. Optional, Trial Edition only: copy [`patches/SLPM-65023_97CB346A.pnach`](patches/) into the PCSX2 `cheats` folder. The expected CRC is `97CB346A`.
 
-1. Start the game in PCSX2.
-2. Attach Cheat Engine to the PCSX2 process.
-3. Open `tables/DMC_Trial_Edition_completo.CT` and allow its Lua script if you want noclip.
-4. Optional: copy `patches/SLPM-65023_97CB346A.pnach` into the PCSX2 `cheats` folder and enable it in the game properties. The expected CRC is `97CB346A`.
-
-## How it works
-
-PCSX2 1.7+ places the PS2 memory at a different host address on each system, and exports `EEMem` to locate it. Every entry is stored as an offset:
-
-```text
-host address = [EEMem] + PS2 offset
-```
-
-Older tables that use fixed `0x20xxxxxx` addresses can be ported by subtracting `0x20000000`.
+## Repository layout
 
 ```text
 .
 ├── assets/     logo
-├── patches/    PCSX2 .pnach
-├── tables/     Cheat Engine table
+├── docs/       research guide and notes
+├── patches/    PCSX2 .pnach files
+├── tables/     one folder per game version
 ├── LICENSE
 └── README.md
 ```
 
 ## Roadmap
 
-- [ ] Verify every address in game
-- [ ] Standalone mod menu with a graphical interface
-- [ ] Item and inventory editor
-- [ ] Research room IDs to load unused maps
+- [ ] Verify every Trial Edition address
+- [ ] Search the Trial Edition for unused content and debug functions
 - [ ] Stop the game from overwriting the camera
+- [ ] Map inventory and item IDs
+- [ ] Study the remaining trials and demos
+- [ ] Study the retail releases and reissues
+- [ ] Study the HD Collection on Steam
+- [ ] Publish a cross-version comparison
+- [ ] Build the mod menu for PlayStation 2 and Steam
 
 ## Contributing
 
-Issues and pull requests are welcome. For a new address, include the PS2 offset, value type, how you found it and how to reproduce the effect.
-
-Do not submit game files, disc images, BIOS files, executables, ripped assets or decompiled code.
+Pull requests and issues are welcome. Follow the [research guide](docs/RESEARCH-GUIDE.md). Do not submit game files, disc images, BIOS files, executables, ripped assets or decompiled code.
 
 ## Legal notice
 
 EmberTrigger is an **unofficial, non-commercial fan project**. It is **not affiliated with, sponsored or endorsed by Capcom** or Sony Interactive Entertainment. *Devil May Cry* and related names, characters and artwork belong to Capcom. *PlayStation* belongs to Sony Interactive Entertainment. Names are used only to identify compatibility.
 
-This repository contains **no game source code, disc image, BIOS, game executable or extracted assets**. It holds memory offsets, scripts and small patch values that act on a copy you already own, inside an emulator.
+This repository contains **no game source code, disc image, BIOS, game executable or extracted assets**. It holds memory offsets, scripts and small patch values that act on a copy you already own, inside an emulator or on hardware you own.
 
 The software is provided without warranty; use it at your own risk. If you are a rights holder and have a concern, please open an issue and it will be addressed promptly.
 
