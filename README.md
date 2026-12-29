@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="trigger_menu.png" width="320" alt="EmberTrigger logo: a winged fire sword behind green and red lettering">
+  <img src="assets/EmberTrigger.png" width="220" alt="EmberTrigger logo: a winged fire sword behind green and red lettering">
 </p>
 
 <h1 align="center">EmberTrigger</h1>
