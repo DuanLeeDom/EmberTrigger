@@ -93,7 +93,7 @@
   section > .sub{color:var(--ink2);max-width:72ch;margin:10px 0 0}
   h3{font-size:1.12rem;font-weight:700;margin:30px 0 10px}
   p{margin:12px 0}
-  ul.tight{margin:10px 0;padding-left:1.3em;display:grid;gap:6px}
+  ul.tight,ol.tight{margin:10px 0;padding-left:1.3em;display:grid;gap:6px}
   .small{font-size:.92rem;color:var(--ink2)}
 
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
@@ -215,16 +215,16 @@
     <h1>Memória do Devil May Cry Trial Edition
       <span class="thin">Tudo que envolve manipular a memória dessa build</span>
     </h1>
-    <p class="lede">Pesquisa densa em inglês, português e japonês (28/12/2026) atrás de tabelas Cheat Engine, ArtMoney, <code>.pnach</code>, códigos GameShark/Action Replay/CodeBreaker, scripts Lua, endereços EE, room IDs e de quem fuçou nessa demo no PCSX2. <strong>O nome exato <code>DMC_Trial_Edition.ct</code> não aparece indexado em nenhum lugar</strong> — e, fora o que está abaixo, nenhum outro arquivo de memória dessa build foi encontrado publicamente.</p>
+    <p class="lede">Pesquisa densa em inglês, português e japonês (28–29/12/2026) atrás de tabelas Cheat Engine, ArtMoney, <code>.pnach</code>, códigos GameShark/Action Replay/CodeBreaker, scripts Lua, endereços EE, room IDs e de quem fuçou nessa demo no PCSX2. <strong>O nome exato <code>DMC_Trial_Edition.ct</code> não aparece indexado em nenhum lugar</strong> — e, fora o que está abaixo, nenhum outro arquivo de memória dessa build foi encontrado publicamente.</p>
 
     <div class="verdict">
       <h2>O veredito, em cinco linhas</h2>
       <ol>
-        <li><strong>Duas tabelas Cheat Engine</strong> arquivadas pela comunidade Cuhrayzee (.arc) — uma rotulada PCSX2 1.7 (ZIP de 972 B), outra “DMC1 Trial Cheat Table” (7Z de 1,13 KB). Autor, data e conteúdo não são listados na página, que está marcada “Work In Progress”.</li>
+        <li><strong>Duas tabelas Cheat Engine</strong> arquivadas pela comunidade Cuhrayzee (.arc) — a rotulada PCSX2 1.7 (ZIP de 972 B) é de <strong>Reds</strong> (vídeo de 28/01/2022; hoje ele diz que está atualizada para PCSX2 2.0); a outra, “DMC1 Trial Cheat Table” (7Z de 1,13 KB), continua órfã: sem autor, data ou conteúdo público localizado. A página da .arc segue marcada “Work In Progress” e não lista entradas nem endereços.</li>
         <li><strong>Uma tabela ArtMoney de 2012</strong> (ArtMoney Team, PCSX2 1.0) com só dois valores: Red Orbs e HP.</li>
         <li><strong>Um script Lua de patches gráficos</strong> no PSX-Place, feito para o emulador de PS2 dentro do PS4 — não é PCSX2 nem Cheat Engine, mas os endereços são EE.</li>
-        <li><strong>Vídeos de exploração por memória</strong>, sobretudo do canal A High Ordinator (salas forçadas, inimigos forçados, modelos de arma, Shadow jogável), sem método, tabela ou endereços nas descrições.</li>
-        <li>Relatos secundários (TV Tropes) de “hacking” para equipar a Terra e ver salas não usadas — sem endereços.</li>
+        <li><strong>Vídeos de exploração por memória</strong>: A High Ordinator declarou usar Cheat Engine na memória do PCSX2 (Griffon da trial, modelos de arma forçados, salas de tela preta/blur, Plasma com IA), mas não publicou endereços; <strong>SolidSnake11 não usa Cheat Engine</strong> — edita arquivos com hex editor e injeta C/Assembly no executável (salas via ROOM ID pointer do door script nos <code>.fsd</code>; Phantom parcialmente restaurado).</li>
+        <li><strong>SOSkraid87</strong> afirmou ter tabela CE própria da demo e um patch inacabado de salas, e <strong>Casketkrusher_</strong> afirma ter hackeado salas anos atrás — nada disso foi publicado que se tenha localizado. Relatos secundários (TV Tropes) de “hacking” para equipar a Terra e ver salas não usadas seguem sem endereços.</li>
       </ol>
       <p class="caveat">Confiança alta para o que está indexado publicamente. Isso <em>não</em> prova inexistência em Discord fechado, Twitter/X ou arquivos privados — ausência aqui significa “não encontrado publicamente”, não “não existe”.</p>
     </div>
@@ -233,6 +233,7 @@
   <nav class="toc" aria-label="Seções">
     <a href="#existe">O que existe</a>
     <a href="#enderecos">Endereços confirmados</a>
+    <a href="#terra">Force Equip Terra</a>
     <a href="#nao-encontrado">O que não foi achado</a>
     <a href="#quem">Quem fuçou</a>
     <a href="#tecnica">Técnica PCSX2 + CE</a>
@@ -254,11 +255,11 @@
         <h3>Duas tabelas da build trial</h3>
         <p>“Two Cheat Engine tables for the DMC trial build”: <strong>DMC Trial Edition CE Table PCSX2 1.7</strong> (ZIP, 972 B) e <strong>DMC1 Trial Cheat Table</strong> (7Z, 1,13 KB). A instrução da página é genérica: usar com um emulador de PS2 suportado e a imagem trial correspondente.</p>
         <div class="meta">
-          <span>Autor: não listado · Data: não listada</span>
-          <span>Conteúdo/endereços: <strong>não descritos na página e não verificados</strong></span>
-          <span>Build: “DMC trial build” (presumivelmente a SLPM-65023)</span>
+          <span><strong>Tabela 1.7: autor identificado = Reds</strong> — mesmo nome de arquivo no Google Drive linkado no vídeo dele de 28/01/2022; preview mostra ZIP → pasta homônima → <code>DMC Trial Edition PCSX2 v1.7.CT</code>. Histórico pelos comentários: vídeo provavelmente em PCSX2 1.6.0, tabela atualizada para 1.7 e, segundo a descrição atual, para 2.0; a tabela atual não funciona em 1.6.0 ou anterior. Não confirmado: identidade byte a byte com o ZIP da Cuhrayzee, nem se o arquivo do Drive já é a versão 2.0 apesar do nome 1.7.</span>
+          <span><strong>Segunda tabela: órfã</strong> — autor, data, entradas e relação com a de Reds desconhecidos (hipóteses não confirmadas: versão antiga 1.6 de Reds, outro autor, ou a tabela mencionada por SOSkraid87).</span>
+          <span>Conteúdo/endereços internos: <strong>não descritos na página e não listados</strong> — a pesquisa de 29/12 não baixou os arquivos, então entradas, hotkeys e scripts seguem não verificados. Os tamanhos minúsculos sugerem tabelas enxutas, sem afirmar quantidade de entradas.</span>
         </div>
-        <p class="go"><a href="https://arc.cuhrayzee.games/entries/mods/devil-may-cry-trial-edition-cheat-engine/" target="_blank" rel="noopener">Página das tabelas na .arc →</a></p>
+        <p class="go"><a href="https://arc.cuhrayzee.games/entries/mods/devil-may-cry-trial-edition-cheat-engine/" target="_blank" rel="noopener">Página das tabelas na .arc →</a> · <a href="https://www.youtube.com/watch?v=De9qzNCunj4" target="_blank" rel="noopener">Vídeo do Reds →</a> · <a href="https://drive.google.com/file/d/1gsctbs3pHb-mKsFcwb3Vi02sYl-thvlT/view?usp=sharing" target="_blank" rel="noopener">Tabela no Drive →</a></p>
       </article>
 
       <article class="card">
@@ -359,6 +360,61 @@
         <span><span class="dot gold"></span>Patches de instrução (PSX-Place Lua)</span>
       </div>
     </div>
+
+    <h3 id="terra">Documentado da sua tabela: Force Equip Terra — <code>EEMem+0x62BF18</code></h3>
+    <p>Registro acrescentado em 28/12/2026 a partir da entrada da sua própria tabela. A procedência é diferente da tabela e do mapa anteriores: aqueles são os endereços encontrados em <strong>fontes públicas</strong>; este é o endereço que <strong>você</strong> usa para forçar o equip da espada Terra — <code>EEMem+0x62BF18</code>.</p>
+
+    <table class="tbl">
+      <thead><tr><th>Endereço</th><th>Tipo</th><th>O que faz</th><th>Como usar</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="addr" data-l="Endereço">EEMem+0x62BF18<button class="copy" data-copy="EEMem+0x62BF18">copiar</button></td>
+          <td data-l="Tipo">Byte (1 byte), exibido em hex</td>
+          <td data-l="O que faz"><strong>Force Equip Terra</strong> — escrever o valor <code>02</code> nesse byte força o equip da Terra, a arma que normalmente não dá para equipar direito na trial.</td>
+          <td data-l="Como usar">Abrir o menu de armas, deixar o cursor sobre a Terra e apertar a hotkey <code>[</code> (código de tecla <code>219</code> na entrada). É uma <strong>escrita única</strong> do valor <code>02</code>, não um congelamento (freeze).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul class="tight">
+      <li><strong>O endereço que vale guardar é <code>EEMem+0x62BF18</code></strong> (offset EE <code>0x0062BF18</code> somado à base <code>EEMem</code>), porque ele continua certo quando a base muda de sessão para sessão no PCSX2 1.7+.</li>
+      <li><strong><code>RealAddress="1A38062BF18"</code> é só daquela sessão</strong>: é a base <code>EEMem</code> daquele momento (<code>0x1A380000000</code>) mais o offset <code>0x62BF18</code>. Não reutilize esse endereço absoluto em outra sessão — é o <code>LastState</code>, o retrato de quando a tabela foi salva.</li>
+      <li><strong><code>LastState Value="01"</code></strong> era o valor lido naquele byte ao salvar; o valor que a hotkey escreve é o <code>02</code> do campo <code>&lt;Value&gt;</code> da hotkey.</li>
+      <li>O Cheat Engine grava a tecla pela posição no layout americano: a hotkey é a tecla <code>[</code> ao lado do <code>P</code> nesse layout; num teclado ABNT a posição física pode ser outra.</li>
+    </ul>
+
+    <div class="callout">
+      <h3>A entrada, arrumada</h3>
+      <p>No trecho que você colou, o único erro era a tag de fechamento: estava <code>&lt;/ChatTable&gt;</code> e o correto é <code>&lt;/CheatTable&gt;</code>. O resto está coerente — <code>Address</code> em <code>EEMem</code>, offset <code>0x62BF18</code>, tipo Byte e hotkey escrevendo <code>02</code>. Abaixo, a entrada exatamente como a sua, só com o fechamento corrigido:</p>
+      <div class="codeblock"><pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;CheatTable&gt;
+  &lt;CheatEntries&gt;
+    &lt;CheatEntry&gt;
+      &lt;ID&gt;3&lt;/ID&gt;
+      &lt;Description&gt;"Force Equip Terra (Hover on it in Weapon Menu, Then Press Hotkey)"&lt;/Description&gt;
+      &lt;LastState Value="01" RealAddress="1A38062BF18"/&gt;
+      &lt;ShowAsHex&gt;1&lt;/ShowAsHex&gt;
+      &lt;ShowAsSigned&gt;0&lt;/ShowAsSigned&gt;
+      &lt;VariableType&gt;Byte&lt;/VariableType&gt;
+      &lt;Address&gt;<span class="hl">EEMem</span>&lt;/Address&gt;
+      &lt;Offsets&gt;
+        &lt;Offset&gt;<span class="hl">0x62BF18</span>&lt;/Offset&gt;
+      &lt;/Offsets&gt;
+      &lt;Hotkeys&gt;
+        &lt;Hotkey&gt;
+          &lt;Action&gt;Set Value&lt;/Action&gt;
+          &lt;Keys&gt;
+            &lt;Key&gt;219&lt;/Key&gt;
+          &lt;/Keys&gt;
+          &lt;Value&gt;02&lt;/Value&gt;
+          &lt;ID&gt;0&lt;/ID&gt;
+        &lt;/Hotkey&gt;
+      &lt;/Hotkeys&gt;
+    &lt;/CheatEntry&gt;
+  &lt;/CheatEntries&gt;
+&lt;/CheatTable&gt;</pre></div>
+      <p>Se for colar isso dentro da sua tabela completa que já existe, cole só o bloco <code>&lt;CheatEntry&gt;…&lt;/CheatEntry&gt;</code> dentro do <code>&lt;CheatEntries&gt;</code> dela — não aninhe um segundo <code>&lt;CheatTable&gt;</code> dentro do arquivo — e confira se o <code>&lt;ID&gt;3&lt;/ID&gt;</code> não repete o ID de outra entrada. Como arquivo solto, o trecho acima já abre como uma tabela de uma entrada só.</p>
+    </div>
   </section>
 
   <!-- ============ 3. NÃO ENCONTRADO ============ -->
@@ -376,6 +432,8 @@
         <li>Qualquer outro <code>.ct</code> (incluindo o nome exato <code>DMC_Trial_Edition.ct</code>), <code>.pnach</code> publicado, código GameShark/Action Replay/CodeBreaker/PAR (改造コード), script Lua de gameplay, trainer ou patch de câmera/coordenadas/debug.</li>
       </ul>
       <p>Os vídeos provam que alguém manipula essas coisas, mas não publicam os números. As duas tabelas da Cuhrayzee <em>podem</em> contê-los — o conteúdo dos arquivos não está descrito na página e não foi baixado/inspecionado nesta pesquisa, então <strong>o conteúdo das duas tabelas segue não verificado</strong>.</p>
+      <p><strong>Atualização (29/12/2026):</strong> a nova pesquisa identificou Reds como autor da tabela 1.7, o método sem Cheat Engine de SolidSnake11 e os relatos não publicados de SOSkraid87 e Casketkrusher_ (seção IV), mas <strong>nenhum <code>.pnach</code>, GameShark/Action Replay/PAR/CodeBreaker, repositório GitHub, debug menu ou mapa de memória</strong> específico da SLPM-65023 foi localizado além do já conhecido. Seguem sem documentação pública localizada: conteúdo interno das duas tabelas Cuhrayzee e autoria da segunda; room/mission IDs completos e método reproduzível de carregar salas por memória; tabela completa de inventory/item IDs e nomes dos key items não usados de Reds; equip index completo e endereço do modelo visual da arma; spawn de entidades/bosses em geral; reset de estado do Phantom e endereço da flag “to be continued”; valores das room transition flags e parâmetros de câmera do area script; flags de evento/progresso, IDs de som/música e textos não usados completos.</p>
+      <p><strong>Atualização (28/12/2026):</strong> o equip da Terra deixou de ser só uma lacuna — o endereço <code>EEMem+0x62BF18</code> (byte, hotkey escreve <code>02</code> com o cursor sobre a Terra no menu de armas) está documentado na <a href="#terra">seção II</a>, a partir da tabela do próprio Duan. Continua não sendo um endereço de fonte pública; os demais itens da lista acima seguem sem documentação pública.</p>
     </div>
 
     <h3>Onde se procurou</h3>
@@ -399,7 +457,31 @@
   <!-- ============ 4. QUEM FUÇOU ============ -->
   <section id="quem">
     <h2><span class="no">IV</span>Quem fuçou nessa build</h2>
-    <p class="sub">O principal explorador público é um canal só. Nenhuma descrição indexada ou lida explica ferramenta, endereços ou linka tabela — a inferência de que ele usa Cheat Engine + PCSX2 é plausível pelo contexto, mas <strong>não está confirmada em fonte</strong>. Datas são as relativas exibidas pelo YouTube em 28/12/2026 (≈), não datas exatas; canal com 243 inscritos e 21 vídeos na leitura.</p>
+    <p class="sub">Atualizado em 29/12/2026 com os nomes que a nova pesquisa achou: Reds (tabela CE), SolidSnake11 (hex editor + C/Assembly, sem Cheat Engine), SOSkraid87 e Casketkrusher_ (relatos sem publicação localizada) e A High Ordinator (declarou Cheat Engine na memória do PCSX2, sem publicar endereços). Datas relativas são as exibidas pelo YouTube nas leituras de 28–29/12/2026 (≈).</p>
+
+    <h3>Reds — a tabela CE “PCSX2 1.7” e os itens não usados</h3>
+    <p>Vídeo <a href="https://www.youtube.com/watch?v=De9qzNCunj4" target="_blank" rel="noopener">“Devil May Cry Trial Edition - Terra and Other Unused Items”</a> (28/01/2022). Descrição: “Ifrit before it was Ifrit. Also found some key items that aren't used in this demo. Table: [Google Drive] Updated for PCSX2 2.0 / check hotkeys”. O uso do cheat Terra é cursor sobre a Terra no menu + hotkey, para evitar glitch de menu — um comentarista relatou glitch/guns quebradas em PCSX2 2.2.0 sem essa instrução e “question marks” em 1.6.0; Hitaru13 usou vídeos/tabela de Reds num vídeo de cut content (1.6.0 stable funcionava, nightly quebrava).</p>
+    <ul class="tight">
+      <li><strong>Terra</strong> como Ifrit primitivo: espada flamejante; a wiki “Removed content” diz que ela tinha move que congela inimigos após círculo de invocação, reaproveitado para o Bangle of Time — o que explica o “timestop” mencionado por comentarista.</li>
+      <li><strong>Key items não usados</strong> na demo — ainda não listados nominalmente (vídeo não amostrado por completo).</li>
+      <li><strong>Arma de fogo não usada</strong> descrita como “rusty laser cannon”/flamethrower (bocal + recipiente de combustível enferrujado com tubo); a wiki chama de <strong>Laser Gun</strong> (“Laser”), com render não usado na Trial Edition consumindo DT gauge — ideia reaproveitada para Nightmare-β.</li>
+      <li>Descrição de Air transcrita por comentarista: “Air Mode: It is charged with electricity and grants its wielder speed and the ability to fly.”</li>
+    </ul>
+    <p class="small">Fontes: vídeo e comentários de Reds (verificados ao vivo em 29/12/2026); <a href="https://devilmaycry.fandom.com/wiki/Removed_content" target="_blank" rel="noopener">wiki — Removed content</a> (índice, crawl de 29/12/2026).</p>
+
+    <h3>SolidSnake11 — salas e Phantom, sem Cheat Engine</h3>
+    <ul class="tight">
+      <li><a href="https://www.youtube.com/watch?v=iKchyddKXLc" target="_blank" rel="noopener">“Unused Rooms Part 1”</a> (27/12/2015): método declarado em comentário — mudar o <strong>ROOM ID pointer do door script</strong> nos <code>.fsd</code>, ex.: ROOM121 (<code>r121.fsd</code>) → ROOM100 (<code>r100.fsd</code>). Glitch visual = faltam parâmetros de câmera no area script; algumas salas só renderizam certo fechando/reabrindo o PCSX2.</li>
+      <li><a href="https://www.youtube.com/watch?v=t5Qqvx6gBvg" target="_blank" rel="noopener">“Unused Rooms Part 2”</a> (~2015): à pergunta sobre ferramenta, respondeu <strong>“No, I just manually edited the files with an hex editor.”</strong></li>
+      <li><a href="https://www.youtube.com/watch?v=k_bqM5mVyQg" target="_blank" rel="noopener">“Phantom Boss Battle Restored (partially)”</a> (29/05/2021): o código da sala do Phantom define flag que dispara a tela “to be continued”; faltam chamadas de função para gameplay e música; não descobriu como resetar o estado do Phantom (trava após a cutscene); targeting não funciona. Comentário do autor: <strong>“I don't use CE Tables, this is all C and Assembly directly into the executable of the game.”</strong> Nos comentários: Phantom usa ataque de cauda na trial, removido no retail. Nenhum endereço/patch publicado.</li>
+      <li>Correção de atribuição: ele aparece na equipe de pesquisa creditada num vídeo da Cuhrayzee sobre cut/early content, mas isso <strong>não</strong> o torna autor das tabelas CE — ele nega usar CE tables.</li>
+    </ul>
+
+    <h3>SOSkraid87 — tabela CE própria e patch inacabado (não publicados)</h3>
+    <p>Comentários nos vídeos de SolidSnake11 (lidos ao vivo em 29/12/2026): afirmou ter uma tabela Cheat Engine própria da demo (“I have a cheat engine file that I put together when I was playing around with this demo years ago”) — perguntado se ainda tinha, sem resposta visível. Também afirmou: Terra seria Ifrit gauntlets muito incompleto/bugado; há muitas salas não usadas do <strong>stage 2 (área do coliseu)</strong> fora dos vídeos de SolidSnake11; salas glitchadas = dados de câmera incompletos/ausentes no <code>.fsd</code> da sala; trabalhava num <strong>patch para tornar as salas acessíveis sem Cheat Engine e corrigir as glitchadas, nunca terminou</strong>. Busca web pelo nome + cheat engine não achou a tabela. Ele é apenas candidato não confirmado a autor da segunda tabela Cuhrayzee.</p>
+
+    <h3>Casketkrusher_ — salas hackeadas, sem publicação localizada</h3>
+    <p>Comentários nos vídeos de Reds, SolidSnake11 e Ordinator (lidos ao vivo em 29/12/2026): afirma ter hackeado a demo anos atrás e acessado salas normalmente inacessíveis, algumas completamente sem textura; a sala do trono da luta final contra Nelo Angelo (retail) existe na trial, com spawn de <strong>Sin Scythes</strong> e coloração mais laranja (o TV Tropes fala em versão “diurna” — divergência a conferir em jogo); muitas portas no castelo removidas no retail. Nenhum vídeo, tabela, endereço ou método dele foi localizado.</p>
 
     <h3>A High Ordinator — <a href="https://www.youtube.com/@ahighordinator3961" target="_blank" rel="noopener">youtube.com/@ahighordinator3961</a></h3>
     <table class="tbl">
@@ -408,27 +490,27 @@
         <tr>
           <td data-l="Vídeo"><a href="https://www.youtube.com/watch?v=ZtBa775tdTE" target="_blank" rel="noopener">DMC 1 trial - Loading rooms that normally result in a black screen or blurry visuals</a></td>
           <td data-l="Data">há ~7 meses</td>
-          <td data-l="Mostra">Carregamento forçado de salas; no contexto da missão, flags de transição que não resetam. A descrição não explica o método.</td>
+          <td data-l="Mostra">20/05/2026, 15:19. Salas dariam tela preta/visual borrado devido a <strong>room transition flags</strong> não propriamente definidas (descrição lida parcialmente). Pedido recente de release das manipulações ficou sem resposta visível.</td>
         </tr>
         <tr><td data-l="Vídeo">DMC 1 trial - Force-loading enemies</td><td data-l="Data">há ~7 meses</td><td data-l="Mostra">Forçar o carregamento de inimigos.</td></tr>
         <tr><td data-l="Vídeo">DMC 1 trial - Unused and trailer animation states</td><td data-l="Data">há ~7 meses</td><td data-l="Mostra">Estados de animação não usados e de trailer.</td></tr>
         <tr><td data-l="Vídeo">Helmetless Nero Angelo in first encounter cutscene</td><td data-l="Data">há ~7 meses</td><td data-l="Mostra">Modelo/cutscene alterados — a build não é nomeada no título.</td></tr>
-        <tr><td data-l="Vídeo">DMC 1 trial - Plasma with functional AI + Death Scissor/Scythe animations and barrier</td><td data-l="Data">há ~4 meses</td><td data-l="Mostra">Plasma com IA funcional; animações e barreira de Death Scissor/Scythe.</td></tr>
+        <tr><td data-l="Vídeo">DMC 1 trial - Plasma with functional AI + Death Scissor/Scythe animations and barrier</td><td data-l="Data">há ~4 meses</td><td data-l="Mostra">Plasma com IA funcional; animações e barreira de Death Scissor/Scythe. Descrição diz ser adendo a outro vídeo do canal; URL/data exatas não capturadas na pesquisa de 29/12.</td></tr>
         <tr><td data-l="Vídeo">A closer look at Trish</td><td data-l="Data">há ~4 meses</td><td data-l="Mostra">Inspeção de modelo.</td></tr>
         <tr><td data-l="Vídeo">DMC 1 trial - More unused animations</td><td data-l="Data">há ~4 meses</td><td data-l="Mostra">Mais animações não usadas.</td></tr>
         <tr><td data-l="Vídeo">DMC 1 - enemy on enemy hit behaviour</td><td data-l="Data">há ~4 meses</td><td data-l="Mostra">Comportamento de hit entre inimigos.</td></tr>
         <tr>
           <td data-l="Vídeo"><a href="https://www.youtube.com/watch?v=EI3cr674S9Q" target="_blank" rel="noopener">DMC 1 trial - Unused weapon models</a> (36 mil views)</td>
           <td data-l="Data">há ~3 meses</td>
-          <td data-l="Mostra">Segundo a descrição: normalmente mantém o modelo da Alastor mesmo equipando a Terra ou pondo o equip index do inventário abaixo dela; a função de trocar o modelo da arma não está implementada. Force Edge / Alastor / Terra.</td>
+          <td data-l="Mostra">01/09/2026. Segundo a descrição: normalmente o modelo continua o da Alastor mesmo equipando a Terra ou setando o <strong>equip index do inventário</strong> para algo abaixo dela; a função de trocar o modelo da arma aparentemente não estava implementada nesta build. Ou seja: existe separação entre equip lógico e modelo visual, forçável por memória — endereço não publicado. Conceito original da Alastor (chamada Force Edge aqui): lâmina maleável que se adapta ao elemento em uso.</td>
         </tr>
         <tr><td data-l="Vídeo">Playable Angelo test</td><td data-l="Data">há ~3 meses</td><td data-l="Mostra">Angelo jogável (troca de personagem/modelo).</td></tr>
         <tr><td data-l="Vídeo">Wandering Mallet island as a shadow</td><td data-l="Data">há ~3 meses</td><td data-l="Mostra">Jogar como Shadow pela ilha de Mallet.</td></tr>
         <tr><td data-l="Vídeo">Nero Angelo intro cutscene; Nero Angelo gives a thumbs up and then sinks into the floor</td><td data-l="Data">há ~2 meses</td><td data-l="Mostra">Cutscene/animação.</td></tr>
         <tr>
           <td data-l="Vídeo">DMC 1 - Beta Griffon showcase</td>
-          <td data-l="Data">há ~4 anos</td>
-          <td data-l="Mostra"><strong>Atenção:</strong> o título não diz “trial” — pode ser outra build ou o final modificado; não confirmado como SLPM-65023.</td>
+          <td data-l="Data">25/06/2022</td>
+          <td data-l="Mostra">Griffon inicial da trial NTSC-J, impossível por meios normais. Método declarado em comentário: <strong>Cheat Engine editando a memória do PCSX2</strong> para forçar carregamento de conteúdo. Não publicou valor/endereço de salas; disse não conhecer outras lutas de boss iniciais acessíveis (talvez forçando entidades). <a href="https://www.youtube.com/watch?v=ybsq8mAbkBc" target="_blank" rel="noopener">Vídeo →</a></td>
         </tr>
       </tbody>
     </table>
@@ -639,19 +721,31 @@ Infinite Health (All) 201A75D0 03E00008
     <h2><span class="no">IX</span>Perguntas abertas</h2>
     <p class="sub">O que a pesquisa não conseguiu verificar — e que, portanto, esta página não afirma.</p>
     <ul class="tight">
-      <li><strong>Conteúdo, autor e data das duas tabelas da Cuhrayzee</strong> (a página não descreve; os arquivos não foram baixados).</li>
-      <li><strong>Método, ferramenta e endereços</strong> de A High Ordinator e de quem equipou a Terra / carregou salas.</li>
-      <li><strong>Room IDs, mission IDs, flags, equip index, DT, coordenadas, câmera, debug e IDs de inimigos</strong> da SLPM-65023: não documentados publicamente nas fontes encontradas.</li>
+      <li><strong>Conteúdo interno das duas tabelas da Cuhrayzee</strong> (entradas, endereços, hotkeys, scripts — os arquivos não foram baixados na pesquisa) e <strong>autoria/data da segunda tabela</strong>; a primeira é de Reds (seção IV).</li>
+      <li><strong>Endereços</strong> de A High Ordinator (método declarado: Cheat Engine no PCSX2), de SOSkraid87 e de Casketkrusher_ — nenhum publicou os números.</li>
+      <li><strong>Room IDs, mission IDs, flags, equip index, DT, coordenadas, câmera, debug e IDs de inimigos</strong> da SLPM-65023: não documentados publicamente nas fontes encontradas — com uma exceção registrada depois: o Force Equip Terra em <code>EEMem+0x62BF18</code>, documentado na <a href="#terra">seção II</a> a partir da tabela do Duan, não de fonte pública.</li>
       <li><strong>“Game CRC” do PCSX2</strong> para nomear o <code>.pnach</code> da SLPM-65023, e o <strong>master code</strong> GameShark/AR/CodeBreaker dela.</li>
-      <li>Se a <strong>SLPM-65025</strong> (box) tem ELF idêntico ao da SLPM-65023; e se o “Beta Griffon showcase” é trial ou final modificado.</li>
+      <li>Se a <strong>SLPM-65025</strong> (box) tem ELF idêntico ao da SLPM-65023.</li>
       <li>Material em <strong>Discord/Twitter fechado</strong>, fóruns mortos/não indexados e blogs japoneses não indexados pode existir sem aparecer aqui.</li>
     </ul>
+    <h3>O que testar/documentar a partir dos achados de 29/12</h3>
+    <ol class="tight">
+      <li><strong>Abrir localmente as duas tabelas Cuhrayzee</strong> e registrar entradas, hotkeys, endereços, scripts e metadados; comparar a de Reds com os endereços já conhecidos e identificar a segunda tabela. É o maior buraco documental e o mais barato de fechar.</li>
+      <li><strong>Equip lógico × modelo visual:</strong> reproduzir o achado do Ordinator — varrer a vizinhança do equip index procurando o seletor de modelo; documentar quais modelos existem (Force Edge/Air/Terra, Laser Gun) e se a troca é só visual ou afeta moveset/DT.</li>
+      <li><strong>Laser Gun + key items de Reds:</strong> catalogar item IDs varrendo o inventário; confirmar se a Laser consome DT gauge e listar nominalmente os key items não usados.</li>
+      <li><strong>Terra completo:</strong> testar o move de congelar (círculo → freeze, proto-Bangle of Time) e o moveset tipo Ifrit sem manoplas.</li>
+      <li><strong>Salas:</strong> mapear as salas forçadas de SolidSnake11/Casketkrusher_/Ordinator; investigar ROOM ID pointer/door script e arquivos <code>rXXX.fsd</code> (ex.: ROOM121→ROOM100), incluindo stage 2/coliseu e a sala do trono com Sin Scythes (“diurna” vs. “laranja”).</li>
+      <li><strong>Room transition flags / câmera:</strong> achar as flags que causam tela preta/blur e os parâmetros de câmera do area script.</li>
+      <li><strong>Phantom:</strong> documentar a flag “to be continued”, o estado travado pós-cutscene, targeting quebrado e ataque de cauda; procurar reset de estado.</li>
+      <li><strong>Entidades:</strong> a partir de Griffon/Plasma/Death Scissor, procurar o seletor de entidade/boss.</li>
+      <li><strong>Gráfico:</strong> transformar os patches EE do Lua PSX-Place em toggles <code>.pnach</code> testáveis (bordas, blur, renderer, luz da catedral, sombra comentada).</li>
+    </ol>
   </section>
 
   <!-- ============ 10. FONTES ============ -->
   <section id="fontes">
     <h2><span class="no">X</span>Fontes</h2>
-    <p class="sub">Todas lidas em 28/12/2026. “Índice” = lida pelo índice web; o canal e vídeos do A High Ordinator foram abertos ao vivo no navegador de pesquisa. Sem links de ISO/ROM/BIOS.</p>
+    <p class="sub">Lidas em 28–29/12/2026. “Índice” = lida pelo índice web; o canal e vídeos do A High Ordinator foram abertos ao vivo no navegador de pesquisa. Sem links de ISO/ROM/BIOS.</p>
     <div class="filterrow">
       <input id="src-filter" type="search" placeholder="Filtrar fontes… (ex.: artmoney, pnach, youtube)" aria-label="Filtrar fontes" />
       <span class="small" id="src-count" aria-live="polite"></span>
@@ -676,12 +770,17 @@ Infinite Health (All) 201A75D0 03E00008
       <li><span class="what">Unseen64 — beta de Devil May Cry (índice)</span><a href="https://www.unseen64.net/2008/04/15/devil-may-cry-beta/" target="_blank" rel="noopener">unseen64.net/2008/04/15/devil-may-cry-beta/</a></li>
       <li><span class="what">DevilNeverCry / L U I G I — reels sobre a trial e a Terra</span><a href="https://www.instagram.com/reel/Df3VhNJE7Nv/" target="_blank" rel="noopener">instagram.com/reel/Df3VhNJE7Nv/</a><a href="https://www.instagram.com/reel/DGbDZmuIzZi/" target="_blank" rel="noopener">instagram.com/reel/DGbDZmuIzZi/</a></li>
       <li><span class="what">NeoGAF — respostas de Kamiya sobre portas extras e Terra</span><a href="https://www.neogaf.com/threads/hideki-kamiya-annoyed-on-twitter-tells-fanboy-to-use-his-own-brain.409960/" target="_blank" rel="noopener">neogaf.com/threads/hideki-kamiya-annoyed-on-twitter…409960/</a></li>
+      <li><span class="what">Reds — Terra e itens não usados; tabela CE no Drive (verificado ao vivo 29/12)</span><a href="https://www.youtube.com/watch?v=De9qzNCunj4" target="_blank" rel="noopener">youtube.com/watch?v=De9qzNCunj4</a><a href="https://drive.google.com/file/d/1gsctbs3pHb-mKsFcwb3Vi02sYl-thvlT/view?usp=sharing" target="_blank" rel="noopener">drive.google.com/file/d/1gsctbs3pHb-mKsFcwb3Vi02sYl-thvlT</a></li>
+      <li><span class="what">SolidSnake11 — salas não usadas e Phantom (verificado ao vivo 29/12)</span><a href="https://www.youtube.com/watch?v=iKchyddKXLc" target="_blank" rel="noopener">youtube.com/watch?v=iKchyddKXLc</a><a href="https://www.youtube.com/watch?v=t5Qqvx6gBvg" target="_blank" rel="noopener">youtube.com/watch?v=t5Qqvx6gBvg</a><a href="https://www.youtube.com/watch?v=k_bqM5mVyQg" target="_blank" rel="noopener">youtube.com/watch?v=k_bqM5mVyQg</a></li>
+      <li><span class="what">A High Ordinator — Beta Griffon, método CE declarado (verificado ao vivo 29/12)</span><a href="https://www.youtube.com/watch?v=ybsq8mAbkBc" target="_blank" rel="noopener">youtube.com/watch?v=ybsq8mAbkBc</a></li>
+      <li><span class="what">Devil May Cry Wiki — Removed content: Laser Gun, Terra/Bangle of Time (índice)</span><a href="https://devilmaycry.fandom.com/wiki/Removed_content" target="_blank" rel="noopener">devilmaycry.fandom.com/wiki/Removed_content</a></li>
+      <li><span class="what">Cuhrayzee (.arc) — downloads das duas tabelas (listados 29/12)</span><a href="https://arc.cuhrayzee.games/media/mods/devil-may-cry-trial-edition-cheat-engine/downloads/full/DMC%20Trial%20Edition%20CE%20Table%20PCSX2%201.7.zip" target="_blank" rel="noopener">…/DMC Trial Edition CE Table PCSX2 1.7.zip</a><a href="https://arc.cuhrayzee.games/media/mods/devil-may-cry-trial-edition-cheat-engine/downloads/full/DMC1TrialCheatTable.7z" target="_blank" rel="noopener">…/DMC1TrialCheatTable.7z</a></li>
       <li><span class="what">RetroAchievements — hub da Trial Edition Demo (0 conquistas)</span><a href="https://retroachievements.org/hub/5901" target="_blank" rel="noopener">retroachievements.org/hub/5901</a></li>
     </ul>
   </section>
 
   <footer>
-    <p>Dossiê montado a partir de pesquisa web de 28/12/2026 (EN/PT/JP). Valores derivados — linhas <code>.pnach</code> e conversões — estão marcados como inferência onde aparecem; todo o resto traz a fonte ao lado. Se um dia o conteúdo das tabelas da Cuhrayzee for inspecionado, a seção II é a que muda.</p>
+    <p>Dossiê montado a partir de pesquisas web de 28–29/12/2026 (EN/PT/JP). Valores derivados — linhas <code>.pnach</code> e conversões — estão marcados como inferência onde aparecem; todo o resto traz a fonte ao lado. Se um dia o conteúdo das tabelas da Cuhrayzee for inspecionado, a seção II é a que muda.</p>
   </footer>
 </div>
 
