@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="52">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>2</ID>
+      <Description>"desativar dante e talvzes inimigos"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>001002C0</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"Red Orbs"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>00102674</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>1</ID>
+      <Description>"Yellow Orb"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>00102660</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>7</ID>
+      <Description>"Blue Orb"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>00102678</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>8</ID>
+      <Description>"Vital Star"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022A2</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>9</ID>
+      <Description>"Devil Star"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022A6</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>10</ID>
+      <Description>"Mudar Item - 01 - padrão 10"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022A1</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>11</ID>
+      <Description>"Item - 01 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022A2</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>12</ID>
+      <Description>"Mudar Item - 02 - padrão 11"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022A5</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>13</ID>
+      <Description>"Item - 02 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022A6</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>14</ID>
+      <Description>"Mudar Item - 03 - padrão 12"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022A9</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>15</ID>
+      <Description>"Item - 03 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022AA</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>16</ID>
+      <Description>"Mudar Item - 04 - padrão 13"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022AD</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>17</ID>
+      <Description>"Item - 04 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022AE</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>18</ID>
+      <Description>"Mudar Item - 05"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022B1</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>19</ID>
+      <Description>"Item - 05 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022B2</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>91</ID>
+      <Description>"Mudar Item - 06"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022B5</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>92</ID>
+      <Description>"Item - 06 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>001022B6</Address>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+  <LuaScript>-- REA &lt;-&gt; Cheat Engine Live Bridge for DMC1 (FILE INBOX MODE)
+-- Writes to ce_inbox.jsonl so bridge catches it even if HTTP fails
+
+local PROCESS_NAME = "dmc1.exe"
+local CHECK_INTERVAL = 250
+local TICK = 0
+local LAST_MARKED_HASH = ""
+local INBOX_PATHS = {
+  "REA_CE_Bridge\\ce_inbox.jsonl",
+  ".\\REA_CE_Bridge\\ce_inbox.jsonl",
+}
+
+local function esc(s)
+  if type(s) ~= "string" then s = tostring(s) end
+  s = s:gsub('\\', '\\\\'):gsub('"', '\\"'):gsub('\n', '\\n'):gsub('\r', '\\r'):gsub('\t', '\\t')
+  return '"' .. s .. '"'
+end
+
+local function tojson(event)
+  local parts = {}
+  for k,v in pairs(event) do
+    if type(v) == "string" then
+      table.insert(parts, esc(k) .. ":" .. esc(v))
+    elseif type(v) == "boolean" then
+      table.insert(parts, esc(k) .. ":" .. (v and "true" or "false"))
+    elseif type(v) == "number" then
+      table.insert(parts, esc(k) .. ":" .. tostring(math.floor(v+0.5)))
+    elseif type(v) == "table" then
+      local p2 = {}
+      for k2,v2 in pairs(v) do
+        if type(v2) ~= "table" and v2 ~= nil then
+          if type(v2) == "string" then
+            table.insert(p2, esc(k2) .. ":" .. esc(v2))
+          elseif type(v2) == "boolean" then
+            table.insert(p2, esc(k2) .. ":" .. (v2 and "true" or "false"))
+          elseif type(v2) == "number" then
+            table.insert(p2, esc(k2) .. ":" .. tostring(math.floor(v2+0.5)))
+          else
+            table.insert(p2, esc(k2) .. ":" .. esc(tostring(v2)))
+          end
+        end
+      end
+      table.insert(parts, esc(k) .. ":{" .. table.concat(p2,",") .. "}")
+    end
+  end
+  return "{" .. table.concat(parts,",") .. "}"
+end
+
+local function write_inbox(payload)
+  local wrote = false
+  for _, p in ipairs(INBOX_PATHS) do
+    local f = io.open(p, "a")
+    if f then
+      f:write(payload .. "\n")
+      f:close()
+      wrote = true
+      break
+    end
+  end
+  if getCheatEngineDir then
+    local ced = getCheatEngineDir()
+    if ced then
+      local p = ced .. "\\REA_CE_Bridge\\ce_inbox.jsonl"
+      local f = io.open(p, "a")
+      if f then
+        f:write(payload .. "\n")
+        f:close()
+        wrote = true
+      end
+    end
+  end
+  return wrote
+end
+
+local function send(event)
+  local payload = tojson(event)
+  write_inbox(payload)
+  return payload
+end
+
+local function get_marked()
+  local list = getAddressList()
+  if not list then return {} end
+  local marked = {}
+  for i=0, list.Count-1 do
+    local rec = list[i]
+    if rec then
+      table.insert(marked, {
+        index = i,
+        description = tostring(rec.Description or ""),
+        address = tostring(rec.Address or ""),
+        value = tostring(rec.Value or ""),
+        vartype = tostring(rec.VarType or "")
+      })
+    end
+  end
+  return marked
+end
+
+local function attach_if_needed()
+  local pid = getOpenedProcessID and getOpenedProcessID() or 0
+  if pid == 0 or pid == nil then
+    if getProcessIDFromProcessName then
+      local npid = getProcessIDFromProcessName(PROCESS_NAME)
+      if npid and npid &gt; 0 then
+        local ok = pcall(function() openProcess(npid) end)
+        if ok then
+          print("[REA-CE-BRIDGE] Attached to " .. PROCESS_NAME .. " (PID:" .. npid .. ")")
+          send({type="bridge", event="attached", process=PROCESS_NAME, pid=npid, attached=true})
+          return true
+        end
+      end
+    end
+    return false
+  else
+    return true
+  end
+end
+
+function main()
+  print("==================================================")
+  print("[REA-CE-BRIDGE] FILE INBOX MODE")
+  print("[REA-CE-BRIDGE] Writing to REA_CE_Bridge\\ce_inbox.jsonl")
+  print("[REA-CE-BRIDGE] Target: " .. PROCESS_NAME)
+  print("==================================================")
+  
+  send({type="bridge", event="start", process=PROCESS_NAME, attached=false})
+  
+  local timer = createTimer(nil)
+  timer.Interval = CHECK_INTERVAL
+  timer.OnTimer = function()
+    TICK = TICK + 1
+    local attached = attach_if_needed()
+    local marked = get_marked()
+    
+    local hash = ""
+    for i=1, #marked do
+      hash = hash .. marked[i].address .. "=" .. marked[i].value .. ";"
+    end
+    
+    if attached then
+      if TICK % 4 == 0 then
+        send({type="heartbeat", attached=true, process=PROCESS_NAME, marked_count=#marked})
+      end
+      if hash ~= LAST_MARKED_HASH then
+        LAST_MARKED_HASH = hash
+        send({type="snapshot", attached=true, process=PROCESS_NAME, marked_count=#marked, marked=marked})
+        print("[REA-CE-BRIDGE] Sent " .. #marked .. " marked addresses to inbox")
+      end
+      if TICK % 40 == 0 and #marked &gt; 0 then
+        send({type="snapshot_tick", attached=true, process=PROCESS_NAME, marked_count=#marked, marked=marked})
+      end
+    else
+      if TICK % 16 == 0 then
+        print("[REA-CE-BRIDGE] Scanning for " .. PROCESS_NAME .. "...")
+      end
+    end
+  end
+  timer.Enabled = true
+  
+  print("[REA-CE-BRIDGE] RUNNING")
+  print("[REA-CE-BRIDGE] Mark addresses in Address List to auto-send them")
+end
+
+xpcall(main, function(e) print("[REA-CE-BRIDGE] ERR: " .. tostring(e)) end)
+</LuaScript>
+</CheatTable>

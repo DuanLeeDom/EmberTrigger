@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CheatTable CheatEngineTableVersion="52">
+  <CheatEntries>
+    <CheatEntry><ID>91000</ID><Description>"HP atual"</Description><VariableType>2 Bytes</VariableType><Address>dmcGlobal</Address><Offsets><Offset>4572</Offset></Offsets></CheatEntry><CheatEntry><ID>91001</ID><Description>"HP maximo"</Description><VariableType>2 Bytes</VariableType><Address>dmcGlobal</Address><Offsets><Offset>4998</Offset></Offsets></CheatEntry><CheatEntry><ID>91002</ID><Description>"Devil Trigger atual"</Description><VariableType>2 Bytes</VariableType><Address>dmcGlobal</Address><Offsets><Offset>499E</Offset></Offsets></CheatEntry><CheatEntry><ID>91003</ID><Description>"Devil Trigger maximo"</Description><VariableType>2 Bytes</VariableType><Address>dmcGlobal</Address><Offsets><Offset>49A0</Offset></Offsets></CheatEntry><CheatEntry><ID>91004</ID><Description>"Dante X"</Description><VariableType>Float</VariableType><Address>dmcGlobal</Address><Offsets><Offset>2F40</Offset></Offsets></CheatEntry><CheatEntry><ID>91005</ID><Description>"Dante Y"</Description><VariableType>Float</VariableType><Address>dmcGlobal</Address><Offsets><Offset>2F44</Offset></Offsets></CheatEntry><CheatEntry><ID>91006</ID><Description>"Dante Z"</Description><VariableType>Float</VariableType><Address>dmcGlobal</Address><Offsets><Offset>2F48</Offset></Offsets></CheatEntry><CheatEntry>
+      <ID>2</ID>
+      <Description>"desativar dante e talvzes inimigos"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>C0</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"Red Orbs"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>2474</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>1</ID>
+      <Description>"Yellow Orb"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>2460</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>7</ID>
+      <Description>"Blue Orb"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>2478</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>8</ID>
+      <Description>"Vital Star"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20A2</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>9</ID>
+      <Description>"Devil Star"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20A6</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>10</ID>
+      <Description>"Mudar Item - 01 - padrão 10"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20A1</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>11</ID>
+      <Description>"Item - 01 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20A2</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>12</ID>
+      <Description>"Mudar Item - 02 - padrão 11"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20A5</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>13</ID>
+      <Description>"Item - 02 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20A6</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>14</ID>
+      <Description>"Mudar Item - 03 - padrão 12"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20A9</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>15</ID>
+      <Description>"Item - 03 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20AA</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>16</ID>
+      <Description>"Mudar Item - 04 - padrão 13"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20AD</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>17</ID>
+      <Description>"Item - 04 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20AE</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>18</ID>
+      <Description>"Mudar Item - 05"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20B1</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>19</ID>
+      <Description>"Item - 05 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20B2</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>91</ID>
+      <Description>"Mudar Item - 06"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20B5</Offset></Offsets></CheatEntry>
+    <CheatEntry>
+      <ID>92</ID>
+      <Description>"Item - 06 - Quantidade"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>Byte</VariableType>
+      <Address>dmcGlobal</Address>
+    <Offsets><Offset>20B6</Offset></Offsets></CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols />
+  <LuaScript>-- Configuracao automatica: reconhece mais de uma versao do dmc1.exe
+if dmcTimer then dmcTimer.destroy() end
+if dmcForm then dmcForm.destroy() end
+
+local posicoes = {0x72B9C0, 0x5EAB88}   -- ponteiro principal em cada versao conhecida
+
+dmcForm = createForm(false)
+dmcForm.Caption = "DMC1 - status da tabela"
+dmcForm.Width, dmcForm.Height = 420, 100
+local rotulo = createLabel(dmcForm)
+rotulo.Left, rotulo.Top = 10, 10
+dmcForm.show()
+
+local function valido(global)
+  local base = readPointer(global)
+  if not base or base == 0 then return end
+  local hp, max = readSmallInteger(base + 0x4572), readSmallInteger(base + 0x4998)
+  if hp and max and max &gt;= 100 and max &lt;= 30000 and hp &gt;= 0 and hp &lt;= max then
+    return hp, max, readInteger(base + 0x2474)
+  end
+end
+
+local function tentar()
+  local pid = getProcessIDFromProcessName("dmc1.exe")
+  if not pid then rotulo.Caption = "Aguardando o dmc1.exe..." return end
+  if getOpenedProcessID() ~= pid then openProcess(pid) end
+  local ini = getAddressSafe("dmc1.exe")
+  if not ini then rotulo.Caption = "Sem acesso: abra o CE como administrador." return end
+  for _, off in ipairs(posicoes) do
+    local hp, max, orbs = valido(ini + off)
+    if hp then
+      unregisterSymbol("dmcGlobal")
+      registerSymbol("dmcGlobal", ini + off, true)
+      rotulo.Caption = string.format("Pronto: dmc1.exe+%X\nHP %d / %d   Red Orbs %d", off, hp, max, orbs or -1)
+      return
+    end
+  end
+  rotulo.Caption = "Entre em uma missao.\nSe continuar, esta versao do jogo ainda nao e conhecida."
+end
+
+dmcTimer = createTimer(getMainForm())
+dmcTimer.Interval = 1500
+dmcTimer.OnTimer = function()
+  local ok, erro = pcall(tentar)
+  if not ok then rotulo.Caption = "Erro: " .. tostring(erro) end
+end
+</LuaScript></CheatTable>
